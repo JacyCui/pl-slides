@@ -39,3 +39,17 @@
 
 // notations
 #let FV = math.sans("FV")
+#let betaeq = $class("binary", =)_beta$.body
+
+// temporary functions
+#let fnext = math.sans("next")
+#let facc = math.sans("acc")
+
+// typesetting helpers
+
+#let whiteboard = rect(
+  width: 100%,
+  height: 1fr,
+  stroke: (dash: "dashed", paint: gray),
+)[
+]

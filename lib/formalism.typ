@@ -1,8 +1,8 @@
 #import "@preview/curryst:0.6.0": prooftree, rule, rule-set
 
-#let defeq = $stretch(=)^"def"$.body
+#let defeq = math.attach(math.stretch(symbol("=")), t: "def")
 #let comment(txt) = $quad triangle.stroked.small.r #txt$.body
-#let iff = "  iff.  "
+#let iff = "iff."
 #let power(S) = $sans(P)(#S)$.body
 #let where = "where"
 
@@ -24,8 +24,10 @@
 
 #let kzero = kw("zero")
 #let ksucc = kw("succ")
-#let krepeat = kw("repeat")
+#let kone = kw("one")
+#let kfor = kw("for")
 #let kdo = kw("do")
+#let kon = kw("on")
 #let kiszero = kw("iszero")
 #let kadd = kw("add")
 #let kmul = kw("mul")
@@ -35,7 +37,6 @@
 #let kle = kw("le")
 #let keq = kw("eq")
 
-#let kpair(fst, snd) = $chevron.l #fst, #snd chevron.r$.body
 #let kfst = kw("fst")
 #let ksnd = kw("snd")
 
@@ -46,6 +47,8 @@
 
 #let knil = kw("nil")
 #let kcons = kw("cons")
+#let kisnil = kw("isnil")
+#let kfoldr = kw("foldr")
 #let khead = kw("head")
 #let ktail = kw("tail")
 #let kappend = kw("append")
@@ -55,3 +58,10 @@
 #let kbranch1 = kw("branch1")
 #let kbranch2 = kw("branch2")
 #let kempty = kw("empty")
+
+// notations
+#let pair(fst, snd) = $chevron.l #fst, #snd chevron.r$.body
+#let tuple(..args) = {
+  let items = args.pos().join($,$.body)
+  $chevron.l #items chevron.r$.body
+}
