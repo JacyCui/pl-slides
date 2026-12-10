@@ -1,0 +1,41 @@
+#import "../lib/diagram.typ": *
+#import "../lib/slides.typ": *
+#import "../lib/formalism.typ": *
+
+// system names
+#let lambdar = $lambda_->$.body
+#let lambda2 = $lambda 2$.body
+#let lambdap = $lambda P$.body
+#let lambdawo = $lambda underline(omega)$.body
+#let lambdaC = $lambda C$.body
+
+#let lambda-cube = diagram(
+  axes: (ltr, btt),
+  // origin
+  node((0, 0), $lambdar$, <lambdar>),
+  // othogonal extensions
+  node((0, 4), $lambda2$, <lambda2>),
+  node((4, 0), $lambdap$, <lambdap>),
+  node((1.8, 1.8), $lambdawo$, <lambdawo>),
+  edge(<lambdar>, <lambda2>, "->", stroke: purple),
+  edge(<lambdar>, <lambdap>, "->", stroke: purple),
+  edge(<lambdar>, <lambdawo>, "->", stroke: purple, "dotted"),
+  // double combined
+  node((4, 4), $lambda P 2$, <lambdap2>),
+  node((1.8, 5.8), $lambda omega$, <lambdao>),
+  node((5.8, 1.8), $lambda P underline(omega)$, <lambdapwo>),
+  edge(<lambda2>, <lambdao>, "->"),
+  edge(<lambdawo>, <lambdao>, "->", "dotted"),
+  edge(<lambdap>, <lambdapwo>, "->"),
+  edge(<lambdawo>, <lambdapwo>, "->", "dotted"),
+  edge(<lambda2>, <lambdap2>, "->"),
+  edge(<lambdap>, <lambdap2>, "->"),
+  // all combined
+  node((5.8, 5.8), $lambda C$, <lambdac>),
+  edge(<lambdao>, <lambdac>, "->"),
+  edge(<lambdap2>, <lambdac>, "->"),
+  edge(<lambdapwo>, <lambdac>, "->"),
+)
+
+// notations
+#let FV = math.sans("FV")
