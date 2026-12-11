@@ -4,18 +4,18 @@
   $lambda$: Untyped Lambda Calculus
 ]
 
-#slide(title: [Syntax: $lambda$-terms])[
+#slide(title: [Syntax: $lambda$-terms $Lambda$])[
 
   $
-    M, N & in Lambda & defeq & x           &    comment("variable") \
-         &           &     | & abstl(x, M) & comment("abstraction") \
-         &           &     | & M N         & comment("application")
+    x, y, z & in V      & defeq & {("symbols")} &                        \
+       M, N & in Lambda & defeq & x             &    comment("variable") \
+            &           &     | & abstl(x, M)   & comment("abstraction") \
+            &           &     | & M N           & comment("application")
   $
 
   #pause
 
   Intuition about $lambda$ terms:
-
   - $abstl(x, x^2 + 1)$ represents $f(x) = x^2 + 1$, which abstlracts a computation
   - $(abstl(x, x^2 + 1)) 5 = 5^2 + 1$ is like function applictaion $f(5) = 5^2 + 1$
 

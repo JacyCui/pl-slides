@@ -26,6 +26,7 @@
 ]
 
 #include "untyped.typ"
+#include "simple-type.typ"
 
 #let bib = bibliography("references.bib")
 #bibliography-slide(bib)
