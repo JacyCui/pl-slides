@@ -5,7 +5,7 @@ FONT_DIR     := fonts
 SHARED_DIR   := $(LIB_DIR) $(FONT_DIR)
 
 TC    	     := typst compile
-TC_FLAGS     := --root $(PROJECT_ROOT) --font-path $(FONT_DIR)
+TC_FLAGS     := --root $(PROJECT_ROOT) --font-path $(FONT_DIR) --ignore-system-fonts
 
 SRC_DIRS := $(patsubst %/main.typ,%,$(wildcard */main.typ))
 TARGETS  := $(addprefix $(BUILD_DIR)/,$(addsuffix .pdf,$(SRC_DIRS)))
@@ -29,7 +29,7 @@ $(SRC_DIRS): %: $(BUILD_DIR)/%.pdf
 
 .SECONDEXPANSION:
 
-$(BUILD_DIR)/%.pdf: $$(shell find $$* $(SHARED_DIRS) -type f 2>/dev/null)
+$(BUILD_DIR)/%.pdf: %/main.typ $$(shell find $$* $(SHARED_DIRS) -type f 2>/dev/null)
 	@mkdir -p $(dir $@)
 	@echo "$< ==> $@"
 	@$(TC) $< $@ $(TC_FLAGS)

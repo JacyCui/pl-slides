@@ -1,4 +1,6 @@
 {
     "editor.formatOnSave": true,
     "tinymist.syntaxOnly": "enable",
+    "tinymist.outputPath": "$root/build/$name",
+    "tinymist.systemFonts": false
 }

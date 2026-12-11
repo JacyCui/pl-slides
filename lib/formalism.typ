@@ -3,12 +3,13 @@
 #let defeq = math.attach(math.stretch(symbol("=")), t: "def")
 #let comment(txt) = $quad triangle.stroked.small.r #txt$.body
 #let iff = "iff."
-#let power(S) = $sans(P)(#S)$.body
+#let power(S) = $cal(P)(#S)$.body
 #let where = "where"
 
 // lambda abstraction
 #let abstl(x, M) = $lambda #x . thin #M$.body
-#let rule-name = smallcaps
+#let rule-name(body) = smallcaps
+#let mathsc(body) = text(font: "New Computer Modern", smallcaps(body))
 
 // keywords
 #let kw = math.mono
@@ -60,8 +61,8 @@
 #let kempty = kw("empty")
 
 // notations
-#let pair(fst, snd) = $chevron.l #fst, #snd chevron.r$.body
+#let pair(fst, snd) = $lr(chevron.l #fst, #snd chevron.r)$.body
 #let tuple(..args) = {
   let items = args.pos().join($,$.body)
-  $chevron.l #items chevron.r$.body
+  $lr(chevron.l #items chevron.r)$.body
 }
