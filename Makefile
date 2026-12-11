@@ -1,17 +1,14 @@
 PROJECT_ROOT := .
-BUILD_DIR    := ./build
-FONT_DIR     := ./fonts
+BUILD_DIR    := build
+LIB_DIR      := lib
+FONT_DIR     := fonts
+SHARED_DIR   := $(LIB_DIR) $(FONT_DIR)
+
 TC    	     := typst compile
-TC_FLAGS     := --root $(PROJECT_ROOT)
+TC_FLAGS     := --root $(PROJECT_ROOT) --font-path $(FONT_DIR)
 
 SRC_DIRS := $(patsubst %/main.typ,%,$(wildcard */main.typ))
-SRC_TYPS := $(shell find $(PROJECT_ROOT) -name '*.typ')
 TARGETS  := $(addprefix $(BUILD_DIR)/,$(addsuffix .pdf,$(SRC_DIRS)))
-
-$(BUILD_DIR)/%.pdf: %/main.typ $(SRC_TYPS)
-	@mkdir -p $(dir $@)
-	@echo "$< ==> $@"
-	@$(TC) $< $@ $(TC_FLAGS)
 
 all: $(TARGETS)
 
@@ -29,3 +26,10 @@ $(SRC_DIRS): %: $(BUILD_DIR)/%.pdf
 	@:
 
 .PHONY: all clean help $(SRC_DIRS)
+
+.SECONDEXPANSION:
+
+$(BUILD_DIR)/%.pdf: $$(shell find $$* $(SHARED_DIRS) -type f 2>/dev/null)
+	@mkdir -p $(dir $@)
+	@echo "$< ==> $@"
+	@$(TC) $< $@ $(TC_FLAGS)
