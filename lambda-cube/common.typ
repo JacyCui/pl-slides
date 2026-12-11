@@ -42,7 +42,6 @@
 #let betaeq = $class("binary", =)_beta$.body
 
 // temporary functions
-#let fnext = math.sans("next")
 #let facc = math.sans("acc")
 
 // typesetting helpers

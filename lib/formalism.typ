@@ -53,10 +53,10 @@
 #let ktail = kw("tail")
 #let kappend = kw("append")
 
-#let ktree = kw("tree")
-#let klabel = kw("label")
-#let kbranch1 = kw("branch1")
-#let kbranch2 = kw("branch2")
+#let kbranch = kw("branch")
+#let kroot = kw("root")
+#let klb = kw("lb")
+#let krb = kw("rb")
 #let kempty = kw("empty")
 
 // notations
