@@ -30,16 +30,16 @@
 
 #slide(title: [Occurrences of Variables in $lambda$-terms])[
 
-  #[
-    #set text(size: 30pt)
+  #text(
+    size: 1.25em,
     $
       abstl(
         underbrace(greeny(x), "a binding occurrence "),
         underbrace(greeny(x), "  a bound occurrence") +
         underbrace(reddy(y), "a free occurrence   ")
       )
-    $
-  ]
+    $,
+  )
 
   #pause
 
@@ -151,7 +151,7 @@
 
 #slide(title: [Programing with $lambda$-Calculus --- Natural Numbers])[
 
-  #cols(columns: (2fr, 2fr))[
+  #cols(columns: (1fr, 1fr))[
     $
         kzero & defeq abstl(s, abstl(z, z)) \
         ksucc & defeq abstl(n, abstl(s, abstl(z, s (n s z)))) \
@@ -169,7 +169,7 @@
 
 #slide(title: [Programing with $lambda$-Calculus --- Pairs])[
 
-  #cols(columns: (2fr, 2fr))[
+  #cols(columns: (1fr, 1fr))[
     - Goal:
     $
       kfst pair(M, N) & betaeq M \
@@ -279,20 +279,22 @@
   ]
 ]
 
-#let tree-node = node.with(radius: 1em)
-#let tree-example = diagram(
-  axes: (ltr, btt),
-  spacing: 2em,
-  tree-node((0, 0), $x_1$, <x1>),
-  tree-node((-.5, -1), $x_2$, <x2>),
-  tree-node((.5, -1), $x_3$, <x3>),
-  tree-node((-1, -2), $x_4$, <x4>),
-  tree-node((0, -2), $x_5$, <x5>),
-  edge(<x1>, <x2>, "->"),
-  edge(<x1>, <x3>, "->"),
-  edge(<x2>, <x4>, "->"),
-  edge(<x2>, <x5>, "->"),
-)
+#let tree-example = {
+  let tree-node = node.with(radius: 1em)
+  diagram(
+    axes: (ltr, btt),
+    spacing: 2em,
+    tree-node((0, 0), $x_1$, <x1>),
+    tree-node((-.5, -1), $x_2$, <x2>),
+    tree-node((.5, -1), $x_3$, <x3>),
+    tree-node((-1, -2), $x_4$, <x4>),
+    tree-node((0, -2), $x_5$, <x5>),
+    edge(<x1>, <x2>, "->"),
+    edge(<x1>, <x3>, "->"),
+    edge(<x2>, <x4>, "->"),
+    edge(<x2>, <x5>, "->"),
+  )
+}
 
 #slide(title: [Programing with $lambda$-Calculus --- Trees])[
 

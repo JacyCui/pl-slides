@@ -10,15 +10,15 @@
 )
 
 #front-slide(
-  title: "Lambda Cube",
+  title: [Lambda Cube],
   subtitle: [A Crash Tutorial for Beginners],
-  authors: [#link("https://www.cuijiacai.com/", "Jiacai Cui")],
-  info: [#greeny("PASCAL") @ #purply("Nanjing University")],
+  authors: link("https://www.cuijiacai.com/", "Jiacai Cui"),
+  info: [#greeny[PASCAL] @ #purply[Nanjing University]],
 )
 
-#slide(title: "Overview")[
+#slide(title: [Overview])[
 
-  #align(center)[#lambda-cube]
+  #align(center, lambda-cube)
 
   - Have a mathematical taste of familiar programming constructs
 
