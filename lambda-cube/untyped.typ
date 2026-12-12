@@ -45,7 +45,7 @@
 
   Names of bounded variables doesn't matter (#greeny[$alpha$-equivalence]):
   $
-    abstl(x, M) eq.triple abstl(y, M[x := y]) where y "is fresh"
+    abstl(x, M) equiv abstl(y, M[x := y]) where y "is fresh"
   $
   and $M[x := N]$ substitutes every free occurrence of $x$ in $M$ with $N$.
 
@@ -152,6 +152,7 @@
 #slide(title: [Programing with $lambda$-Calculus --- Natural Numbers])[
 
   #cols(columns: (1fr, 1fr))[
+
     $
         kzero & defeq abstl(s, abstl(z, z)) \
         ksucc & defeq abstl(n, abstl(s, abstl(z, s (n s z)))) \
@@ -302,26 +303,26 @@
 
   $
     #box(baseline: 40%, tree-example) quad & defeq
-    abstl(b, abstl(e, b thin x_1 thin (b thin x_2 thin (b thin x_4 thin e thin e) thin (b thin x_5 thin e thin e)) thin (b thin x_3 thin e thin e)))\
+    abstl(n, abstl(e, n thin x_1 thin (n thin x_2 thin (n thin x_4 thin e thin e) thin (n thin x_5 thin e thin e)) thin (n thin x_3 thin e thin e)))\
   $
 ]
 
 #slide(title: [Programing with $lambda$-Calculus --- Trees])[
   $
     kempty & defeq abstl(b, abstl(e, e)) \
-    kbranch & defeq abstl(x, abstl(l, abstl(r, abstl(b, abstl(e, b thin x thin (l thin b thin e) thin (r thin b thin e)))))) \
+    knode & defeq abstl(x, abstl(l, abstl(r, abstl(b, abstl(e, b thin x thin (l thin b thin e) thin (r thin b thin e)))))) \
     kroot & defeq abstl(t, t thin (abstl(x, abstl(l, abstl(r, x))))) thin kempty \
     klb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
-    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, kbranch x thin (ksnd l) thin (ksnd r)))))\
+    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, knode x thin (ksnd l) thin (ksnd r)))))\
     krb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
-    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd r, kbranch x thin (ksnd l) thin (ksnd r)))))
+    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd r, knode x thin (ksnd l) thin (ksnd r)))))
   $
 ]
 
 #slide(title: [Programing with $lambda$-Calculus --- Trees])[
   $
            klb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
-    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, kbranch x thin (ksnd l) thin (ksnd r))))) \
+    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, knode x thin (ksnd l) thin (ksnd r))))) \
   $
 
   #whiteboard

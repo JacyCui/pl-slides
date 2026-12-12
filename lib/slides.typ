@@ -1,9 +1,9 @@
-#import "@preview/typslides:1.4.0" as typslides-lib: *
+#import "@preview/typslides:1.4.0": *
 
-#let styled = text(0pt)[].func()
-#let bluey(body) = styled(body, typslides-lib.bluey[].styles)
-#let greeny(body) = styled(body, typslides-lib.greeny[].styles)
-#let reddy(body) = styled(body, typslides-lib.reddy[].styles)
-#let yelly(body) = styled(body, typslides-lib.yelly[].styles)
-#let purply(body) = styled(body, typslides-lib.purply[].styles)
-#let dusky(body) = styled(body, typslides-lib.dusky[].styles)
+#let bluey = text.with(fill: rgb("#3059ab"))
+#let greeny = text.with(fill: rgb("#28842f"))
+#let reddy = text.with(fill: rgb("#bf3d3d"))
+#let yelly = text.with(fill: rgb("#c4853d"))
+#let purply = text.with(fill: rgb("#862a70"))
+#let dusky = text.with(fill: rgb("#1f4289"))
+#let faded = text.with(fill: rgb("#e0e0e0"))

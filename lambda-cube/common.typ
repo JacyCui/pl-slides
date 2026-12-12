@@ -45,10 +45,19 @@
 #let facc = math.sans("acc")
 
 // typesetting helpers
-
 #let whiteboard = rect(
   width: 100%,
   height: 1fr,
   stroke: (dash: "dashed", paint: gray),
 )[
 ]
+
+// rule names
+#let rVar = rule-name("Var")
+#let rAppl = rule-name("Appl")
+#let rAbst = rule-name("Abst")
+
+// proof tree components
+#let p-var = rule.with(name: rVar)
+#let p-appl = rule.with(name: rAppl)
+#let p-abst = rule.with(name: rAbst)
