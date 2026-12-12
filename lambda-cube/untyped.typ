@@ -111,29 +111,33 @@
   $
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Booleans])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Booleans],
+  subslides: 6,
+)[
 
   - Booleans help do something *selectively*.
 
     - A boolean value can be used to select between two alternatives.
 
-  #pause
-
   #cols(columns: (2fr, 1.2fr))[
     $
-                      ktrue & defeq abstl(t, abstl(f, t)) \
-                     kfalse & defeq abstl(t, abstl(f, f)) \
-      kif b kthen M kelse N & defeq b M N \
-                       knot & defeq abstl(b, abstl(t, abstl(f, b f t))) \
-                       kand & defeq abstl(b_1, abstl(b_2, b_1 b_2 kfalse)) \
-                        kor & defeq abstl(b_1, abstl(b_2, b_1 ktrue b_2)) \
+                      ktrue & defeq uncover("2-", abstl(t, abstl(f, t))) \
+                     kfalse & defeq uncover("2-", abstl(t, abstl(f, f))) \
+      kif b kthen M kelse N & defeq uncover("3-", b M N) \
+                       knot & defeq uncover("4-", abstl(b, b kfalse ktrue)) \
+                       kand & defeq uncover("5-", abstl(b_1, abstl(b_2, b_1 b_2 kfalse))) \
+                        kor & defeq uncover("6-", abstl(b_1, abstl(b_2, b_1 ktrue b_2))) \
     $
   ][
     #whiteboard
   ]
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Natural Numbers])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  subslides: 2,
+)[
 
   - Natural numbers #footnote[
       Church encoding @wiki-church for natural numbers.
@@ -145,30 +149,36 @@
                      2 & defeq abstl(f, abstl(x, f (f x))) \
                        & ... ... \
                      n & defeq abstl(f, abstl(x, f^n x)) \
-    kfor n kdo M kon N & defeq n M N \
+    kfor n kdo M kon N & defeq uncover("2-", n M N) \
   $
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Natural Numbers])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  subslides: 7,
+)[
 
   #cols(columns: (1fr, 1fr))[
 
     $
         kzero & defeq abstl(s, abstl(z, z)) \
         ksucc & defeq abstl(n, abstl(s, abstl(z, s (n s z)))) \
-         kone & defeq ksucc kzero \
-         kadd & defeq abstl(m, abstl(n, n ksucc m)) \
-         kmul & defeq abstl(m, abstl(n, n thin (kadd m) kzero)) \
-         kpow & defeq abstl(m, abstl(n, n thin (kmul m) kone)) \
-      kiszero & defeq abstl(n, n thin (abstl(u, kfalse)) ktrue) \
-        kpred & defeq "???"
+         kone & defeq uncover("2-", ksucc kzero) \
+         kadd & defeq uncover("3-", abstl(m, abstl(n, n ksucc m))) \
+         kmul & defeq uncover("4-", abstl(m, abstl(n, n thin (kadd m) kzero))) \
+         kpow & defeq uncover("5-", abstl(m, abstl(n, n thin (kmul m) kone))) \
+      kiszero & defeq uncover("6-", abstl(n, n thin (abstl(u, kfalse)) ktrue)) \
+        kpred & defeq uncover("7-", "???")
     $
   ][
     #whiteboard
   ]
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Pairs])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Pairs],
+  subslides: 4,
+)[
 
   #cols(columns: (1fr, 1fr))[
     - Goal:
@@ -177,39 +187,43 @@
       ksnd pair(M, N) & betaeq N \
     $
 
-    #pause
-
     - Implementation:
 
     $
-      pair(M, N) & defeq abstl(b, b M N) \
-            kfst & defeq abstl(p, p ktrue) \
-            ksnd & defeq abstl(p, p kfalse) \
+      pair(M, N) & defeq uncover("2-", abstl(b, b M N)) \
+            kfst & defeq uncover("3-", abstl(p, p ktrue)) \
+            ksnd & defeq uncover("4-", abstl(p, p kfalse)) \
     $
   ][
     #whiteboard
   ]
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Natural Numbers])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  subslides: 5,
+)[
 
   #cols(columns: (2fr, 1.4fr))[
     $
-               n & defeq abstl(f, abstl(x, f^n x)) \
-                 \
-                 \
-           kpred & defeq abstl(n, kfst (n facc pair(kzero, kzero))) \
-      where facc & defeq abstl(p, pair(ksnd p, ksucc (kfst p))) \
-            ksub & defeq abstl(m, abstl(n, n kpred m)) \
-             kle & defeq abstl(m, abstl(n, kiszero (ksub m thin n))) \
-             keq & defeq abstl(m, abstl(n, kand (kle m thin n) (kle n thin m)))
+      n & defeq abstl(f, abstl(x, f^n x)) \
+      \
+      \
+      kpred & defeq uncover("2-", abstl(n, kfst (n facc pair(kzero, kzero)))) \
+      uncover("2-", where facc & defeq abstl(p, pair(ksnd p, ksucc (kfst p)))) \
+      ksub & defeq uncover("3-", abstl(m, abstl(n, n kpred m))) \
+      kle & defeq uncover("4-", abstl(m, abstl(n, kiszero (ksub m thin n)))) \
+      keq & defeq uncover("5-", abstl(m, abstl(n, kand (kle m thin n) (kle n thin m)))) \
     $
   ][
     #whiteboard
   ]
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Tuples])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Tuples],
+  subslides: 3,
+)[
 
   - Goal:
   $
@@ -218,14 +232,17 @@
 
   - Implementation:
   $
-    tuple(M_1, M_2, ..., M_k) & defeq abstl(f, f M_1 M_2 ... M_k) \
-                         pi_i & defeq abstl(t, t thin (abstl(x_1, abstl(x_2, ... thin abstl(x_k, x_i)))))
+    tuple(M_1, M_2, ..., M_k) & defeq uncover("2-", abstl(f, f M_1 M_2 ... M_k)) \
+                         pi_i & defeq uncover("3-", abstl(t, t thin (abstl(x_1, abstl(x_2, ... thin abstl(x_k, x_i))))))
   $
 
   #whiteboard
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Either])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Either],
+  subslides: 4,
+)[
 
   #cols(columns: (2fr, 1.5fr))[
     - Goal:
@@ -236,30 +253,36 @@
 
     - Implementation:
     $
-                       kleft M & defeq abstl(l, abstl(r, l M)) \
-                      kright M & defeq abstl(l, abstl(r, r M)) \
-      kmatch E kwith N_1 | N_2 & defeq E N_1 N_2 \
+                       kleft M & defeq uncover("2-", abstl(l, abstl(r, l M))) \
+                      kright M & defeq uncover("3-", abstl(l, abstl(r, r M))) \
+      kmatch E kwith N_1 | N_2 & defeq uncover("4-", E N_1 N_2) \
     $
   ][
     #whiteboard
   ]
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Lists])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Lists],
+  subslides: 3,
+)[
 
   - Lists contain arbitrary numbers of elements.
   $
-                      [] & defeq abstl(c, abstl(n, n)) \
-                   [x_1] & defeq abstl(c, abstl(n, c thin x_1 thin n)) \
-              [x_1, x_2] & defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin n))) \
-         [x_1, x_2, x_3] & defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin (c thin x_3 thin n)))) \
-                         & ... ... \
+    [] & defeq abstl(c, abstl(n, n)) \
+    [x_1] & defeq abstl(c, abstl(n, c thin x_1 thin n)) \
+    [x_1, x_2] & defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin n))) \
+    [x_1, x_2, x_3] & defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin (c thin x_3 thin n)))) \
+    & ... ... \
     [x_1, x_2, ..., x_k] & defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin ... thin (c thin x_k thin n)...))) \
-                  kfoldr & defeq abstl(c, abstl(n, abstl(l, l thin c thin n))) \
+    uncover("2-", kfoldr & defeq) uncover("3-", abstl(c, abstl(n, abstl(l, l thin c thin n)))) \
   $
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Lists])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Lists],
+  subslides: 6,
+)[
 
   $
     [x_1, x_2, ..., x_k] defeq abstl(c, abstl(n, c thin x_1 thin (c thin x_2 thin ... thin (c thin x_k thin n)...)))
@@ -268,12 +291,14 @@
   #cols(columns: (2fr, 1.5fr))[
 
     $
-            knil & defeq abstl(c, abstl(n, n)) \
-           kcons & defeq abstl(h, abstl(t, abstl(c, abstl(n, c thin h thin (t thin c thin n))))) \
-          kisnil & defeq abstl(l, l thin (abstl(h, abstl(r, kfalse))) ktrue) \
-           khead & defeq abstl(l, l thin (abstl(h, abstl(r, h))) knil) \
-           ktail & defeq abstl(l, kfst (l facc pair(knil, knil))) \
-      where facc & defeq abstl(h, abstl(r, pair(ksnd r, kcons h thin (ksnd r)))) \
+        knil & defeq uncover("2-", abstl(c, abstl(n, n))) \
+       kcons & defeq uncover("3-", abstl(h, abstl(t, abstl(c, abstl(n, c thin h thin (t thin c thin n)))))) \
+      kisnil & defeq uncover("4-", abstl(l, l thin (abstl(h, abstl(r, kfalse))) ktrue)) \
+       khead & defeq uncover("5-", abstl(l, l thin (abstl(h, abstl(r, h))) knil)) \
+       ktail & defeq uncover(
+                 "6-", abstl(l, kfst (l facc pair(knil, knil))) \
+                 where facc & defeq abstl(h, abstl(r, pair(ksnd r, kcons h thin (ksnd r))))
+               ) \
     $
   ][
     #whiteboard
@@ -297,25 +322,35 @@
   )
 }
 
-#slide(title: [Programing with $lambda$-Calculus --- Trees])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Trees],
+  subslides: 2,
+)[
 
   - We can define trees in a similar way:
 
   $
     #box(baseline: 40%, tree-example) quad & defeq
-    abstl(n, abstl(e, n thin x_1 thin (n thin x_2 thin (n thin x_4 thin e thin e) thin (n thin x_5 thin e thin e)) thin (n thin x_3 thin e thin e)))\
+    uncover("2-", abstl(n, abstl(e, n thin x_1 thin (n thin x_2 thin (n thin x_4 thin e thin e) thin (n thin x_5 thin e thin e)) thin (n thin x_3 thin e thin e))))\
   $
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Trees])[
+#slide(
+  title: [Programing with $lambda$-Calculus --- Trees],
+  subslides: 5,
+)[
   $
-    kempty & defeq abstl(b, abstl(e, e)) \
-    knode & defeq abstl(x, abstl(l, abstl(r, abstl(b, abstl(e, b thin x thin (l thin b thin e) thin (r thin b thin e)))))) \
-    kroot & defeq abstl(t, t thin (abstl(x, abstl(l, abstl(r, x))))) thin kempty \
-    klb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
-    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, knode x thin (ksnd l) thin (ksnd r)))))\
-    krb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
-    where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd r, knode x thin (ksnd l) thin (ksnd r)))))
+    kempty & defeq uncover("2-", abstl(b, abstl(e, e))) \
+    knode & defeq uncover("3-", abstl(x, abstl(l, abstl(r, abstl(b, abstl(e, b thin x thin (l thin b thin e) thin (r thin b thin e))))))) \
+    kroot & defeq uncover("4-", abstl(t, t thin (abstl(x, abstl(l, abstl(r, x))))) thin kempty) \
+    klb & defeq uncover(
+      "5-", abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
+      where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, knode x thin (ksnd l) thin (ksnd r)))))
+    ) \
+    krb & defeq uncover(
+      "5-", abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
+      where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd r, knode x thin (ksnd l) thin (ksnd r)))))
+    ) \
   $
 ]
 
