@@ -16,17 +16,11 @@
   info: [#greeny[PASCAL] @ #purply[Nanjing University]],
 )
 
-#slide(title: [Overview])[
-
-  #align(center, lambda-cube)
-
-  - Have a mathematical taste of familiar programming constructs
-
-  - Learn (part of) the theoretical foundation for mechanized proof
-]
+#overview
 
 #include "untyped.typ"
 #include "simple-type.typ"
+#include "polymorphism.typ"
 
 #let bib = bibliography("references.bib")
 #bibliography-slide(bib)

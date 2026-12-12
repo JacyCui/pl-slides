@@ -37,6 +37,15 @@
   edge(<lambdapwo>, <lambdac>, "->"),
 )
 
+#let overview = slide(title: [Overview])[
+
+  #align(center, lambda-cube)
+
+  - Have a mathematical taste of familiar programming constructs
+
+  - Learn (part of) the theoretical foundation for mechanized proof
+]
+
 // notations
 #let FV = math.sans("FV")
 #let betaeq = $class("binary", =)_beta$.body

@@ -158,3 +158,5 @@
     - strong nomalising = no infinite reduction paths
     - weak normalizing = reducible to a $beta$ normal form
 ]
+
+#overview
