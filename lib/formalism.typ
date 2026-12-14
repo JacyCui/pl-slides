@@ -8,11 +8,16 @@
 
 // lambda abstraction
 #let abstl(x, M) = $lambda #x . thin #M$.body
+// pi abstraction
+#let abstp(x, M) = $Pi #x . thin #M$.body
+
 #let rule-name = smallcaps
 #let mathsc(body) = text(font: "New Computer Modern", smallcaps(body))
 
 // keywords & built-in funtions
 #let kw = math.mono
+
+#let kdom = kw("dom")
 
 #let kbool = kw("Bool")
 #let ktrue = kw("True")

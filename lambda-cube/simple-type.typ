@@ -21,7 +21,7 @@
 
   #pause
 
-  - _Arrow type_ arrow types represent function types.
+  - _Arrow types_ arrow types represent function types.
     - e.g., $knat -> kbool$ for all functions from naturals to booleans.
 ]
 
@@ -49,13 +49,14 @@
 
 #let variable = prooftree(rule(
   name: rVar,
-  $Gamma, x : sigma tack x : sigma$,
+  $x : sigma in Gamma$,
+  $Gamma tack x : sigma$,
 ))
 
 #let abstraction = prooftree(rule(
   name: rAbst,
   $Gamma, x: sigma tack M : tau$,
-  $Gamma tack abstl(x \: sigma, M) : sigma -> tau$,
+  $Gamma tack abstl(x : sigma, M) : sigma -> tau$,
 ))
 
 #let application = prooftree(rule(
@@ -88,16 +89,18 @@
       p-abst(
         p-appl(
           p-var(
+            $y : alpha -> beta in {y : alpha -> beta, z : alpha}$,
             $y : alpha -> beta, z : alpha tack y: alpha -> beta$,
           ),
           p-var(
+            $z : alpha in {y : alpha -> beta, z : alpha}$,
             $y : alpha -> beta, z : alpha tack z : alpha$,
           ),
           $y : alpha -> beta, z : alpha tack y z : beta$,
         ),
-        $y : alpha -> beta tack abstl(z \: alpha, y z) : alpha -> beta$,
+        $y : alpha -> beta tack abstl(z : alpha, y z) : alpha -> beta$,
       ),
-      $emptyset tack abstl(y \: alpha -> beta, abstl(z \: alpha, y z)) : (alpha -> beta) -> alpha -> beta$,
+      $emptyset tack abstl(y : alpha -> beta, abstl(z : alpha, y z)) : (alpha -> beta) -> alpha -> beta$,
     ),
   )
 ]
@@ -111,23 +114,23 @@
       p-abst(
         p-appl(
           p-var(
+            $faded(y :) alpha -> beta in {faded(y :) alpha -> beta, faded(z :) alpha}$,
             $faded(y :) alpha -> beta, faded(z :) alpha tack faded(y :) alpha -> beta$,
           ),
           p-var(
-            $faded(y :) alpha -> beta, faded(z :) alpha faded(tack z :) alpha$,
+            $faded(z :) alpha in {faded(y :) alpha -> beta, faded(z :) alpha}$,
+            $faded(y :) alpha -> beta, faded(z :) alpha tack faded(z :) alpha$,
           ),
           $faded(y :) alpha -> beta, faded(z :) alpha tack faded(y z :) beta$,
         ),
-        $faded(y :) alpha -> beta tack faded(abstl(z \: alpha, y z) :) alpha -> beta$,
+        $faded(y :) alpha -> beta tack faded(abstl(z : alpha, y z) :) alpha -> beta$,
       ),
-      $emptyset tack faded(abstl(y \: alpha -> beta, abstl(z \: alpha, y z)) :) (alpha -> beta) -> alpha -> beta$,
+      $emptyset tack faded(abstl(y : alpha -> beta, abstl(z : alpha, y z)) :) (alpha -> beta) -> alpha -> beta$,
     ),
   )
 ]
 
 #slide(title: [Kinds of Problems to be Solved in Type Theory])[
-
-  #let question = reddy(std.strong("?"))
 
   - General problems:
     $
@@ -152,11 +155,13 @@
   - Preservation: $Gamma tack L : rho and L -> L' => Gamma tack L' : rho$
 
   - Porgress: $Gamma tack L : rho => exists L' . thin L -> L' or L "is in" beta "normal form"$
-    - $beta$ normal form = no $beta$-reducible subterms (i.e., $beta$-redexes)
 
   - Strong Normalization: a _legal_ $lambdar$-term is strong nomalising.
     - strong nomalising = no infinite reduction paths
     - weak normalizing = reducible to a $beta$ normal form
+
+  - Expressiveness: _extended polynomials_ @stlc-expressiveness
+    - Self-application (i.e., $M M$) is not typable in $lambdar$ .
 ]
 
 #overview

@@ -49,6 +49,9 @@
 // notations
 #let FV = math.sans("FV")
 #let betaeq = $class("binary", =)_beta$.body
+#let betato = $class("binary", ->)_beta$.body
+#let betatoto = $class("binary", ->>)_beta$.body
+#let question = reddy(std.strong("?"))
 
 // temporary functions
 #let facc = math.sans("acc")
@@ -61,12 +64,23 @@
 )[
 ]
 
-// rule names
+// rule names for context well-formedness
+#let rEmpty = rule-name("Empty")
+#let rType2 = rule-name("Type2")
+#let rType1 = rule-name("Type1")
+
+// rule names for typing
 #let rVar = rule-name("Var")
 #let rAppl = rule-name("Appl")
 #let rAbst = rule-name("Abst")
+#let rForm = rule-name("Form")
+#let rAppl2 = rule-name("Appl2")
+#let rAbst2 = rule-name("Abst2")
 
 // proof tree components
 #let p-var = rule.with(name: rVar)
 #let p-appl = rule.with(name: rAppl)
 #let p-abst = rule.with(name: rAbst)
+#let p-form = rule.with(name: rForm)
+#let p-appl2 = rule.with(name: rAppl2)
+#let p-abst2 = rule.with(name: rAbst2)

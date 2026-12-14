@@ -2,5 +2,8 @@
     "editor.formatOnSave": true,
     "tinymist.syntaxOnly": "enable",
     "tinymist.outputPath": "$root/build/$name",
-    "tinymist.systemFonts": false
+    "tinymist.systemFonts": false,
+    "bibtex-tidy.options": {
+        "blankLines": true,
+    },
 }

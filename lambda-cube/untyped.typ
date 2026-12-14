@@ -70,25 +70,25 @@
 
 #let beta-reduction = prooftree(rule(
   name: [($beta$)],
-  $(abstl(x, M)) N -> M[x := N]$,
+  $(abstl(x, M)) N betato M[x := N]$,
 ))
 
 #let compatibility1 = prooftree(rule(
   name: [($1$)],
-  $M -> M'$,
-  $M N -> M' N$,
+  $M betato M'$,
+  $M N betato M' N$,
 ))
 
 #let compatibility2 = prooftree(rule(
   name: [($2$)],
-  $N -> N'$,
-  $M N -> M N'$,
+  $N betato N'$,
+  $M N betato M N'$,
 ))
 
 #let compatibility3 = prooftree(rule(
   name: [($3$)],
-  $M -> M'$,
-  $abstl(x, M) -> abstl(x, M')$,
+  $M betato M'$,
+  $abstl(x, M) betato abstl(x, M')$,
 ))
 
 #slide(title: [Semantics: $beta$-reduction])[
@@ -107,7 +107,7 @@
 
   Beta equivalence:
   $
-    M betaeq N iff M ->> N or N ->> M where ->> "is zero or more steps of" ->
+    M betaeq N iff M betatoto N or N betatoto M where betatoto "is zero or more steps of" betato
   $
 ]
 
@@ -401,7 +401,7 @@
 
 #let church-rosser = diagram(
   axes: (ltr, btt),
-  spacing: 2em,
+  spacing: 1.5em,
   node((0, 0), $M$, <M>),
   node((-1, -1), $N_1$, <N1>),
   node((1, -1), $N_2$, <N2>),
@@ -416,11 +416,13 @@
 
   - Church-Rosser Theorem (Confluence):
     $
-      forall M, N_1, N_2 in Lambda. thin M ->> N_1 and M ->> N_2 => (exists X in Lambda. thin N_1 ->> X and N_2 ->> X)
+      forall M, N_1, N_2 in Lambda. thin M betatoto N_1 and M betatoto N_2 => (exists X in Lambda. thin N_1 betatoto X and N_2 betatoto X)
     $
     #v(-.5em)
     #align(center, church-rosser)
     - Corollary: A $lambda$-term has at most one $beta$ normal form.
+      - $beta$ normal form = no $beta$-reducible subterms (i.e., $beta$-redexes)
+
 
   - Fixed Point Theorem: $forall L in Lambda. thin exists M in Lambda. thin L M betaeq M$
 ]
