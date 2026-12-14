@@ -232,49 +232,80 @@
   )))
 ]
 
-#slide(title: [Familiar Types in $lambda2$])[
+#slide(
+  title: [Familiar Types in $lambda2$],
+  subslides: 3,
+)[
 
   - Boolean Type:
     $
        ktrue & defeq abstl(alpha : *, abstl(t : alpha, abstl(f : alpha, t))) \
       kfalse & defeq abstl(alpha : *, abstl(t : alpha, abstl(f : alpha, f))) \
-       kbool & defeq abstp(alpha : *, alpha -> alpha -> alpha) \
+       kbool & defeq uncover("2-", abstp(alpha : *, alpha -> alpha -> alpha)) \
     $
 
   - Natural Type:
     $
          n & defeq abstl(alpha : *, abstl(f : alpha -> alpha, abstl(x : alpha, f^n x))) \
-      knat & defeq abstp(alpha : *, (alpha -> alpha) -> alpha -> alpha) \
+      knat & defeq uncover("3-", abstp(alpha : *, (alpha -> alpha) -> alpha -> alpha)) \
     $
 ]
 
-#slide(title: [Familiar Types in $lambda2$])[
+#slide(
+  title: [Familiar Types in $lambda2$],
+  subslides: 3,
+)[
   - Product Type:
     $
       pair(M : sigma, N : tau) & defeq abstl(alpha : *, abstl(p : sigma -> tau -> alpha, p M N)) \
-               sigma times tau & defeq abstp(alpha : *, (sigma -> tau -> alpha) -> alpha)
+               sigma times tau & defeq uncover("2-", abstp(alpha : *, (sigma -> tau -> alpha) -> alpha))
     $
 
   - Sum Type:
     $
-      kleft (M : sigma) & defeq abstp(tau : *, abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, l M)))) \
-       kright (N : tau) & defeq abstp(sigma : *, abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, r N)))) \
-            sigma + tau & defeq abstp(alpha : *, (sigma -> alpha) -> (tau -> alpha) -> alpha) \
+       kleft (M : sigma) tuple(tau) & defeq abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, l M))) \
+      kright tuple(sigma) (N : tau) & defeq abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, r N))) \
+                        sigma + tau & defeq uncover("3-", abstp(alpha : *, (sigma -> alpha) -> (tau -> alpha) -> alpha)) \
     $
 ]
 
-#slide(title: [Familiar Types in $lambda2$])[
+#slide(
+  title: [Familiar Types in $lambda2$],
+  subslides: 3,
+)[
 
   - List Type:
     $
       [x_1 : sigma, ..., x_k : sigma] & defeq abstl(alpha : *, abstl(c : sigma -> alpha -> alpha, abstl(n : alpha, c thin x_1 thin ( ... thin (c thin x_k thin n) ... )))) \
-      klist sigma & defeq abstp(alpha : *, (sigma -> alpha -> alpha) -> alpha -> alpha)
+      klist sigma & defeq uncover("2-", abstp(alpha : *, (sigma -> alpha -> alpha) -> alpha -> alpha))
     $
 
   - Tree Type:
     $
-      ktree sigma & defeq abstp(alpha : *, (sigma -> alpha -> alpha -> alpha) -> alpha -> alpha)
+      ktree sigma & defeq uncover("3-", abstp(alpha : *, (sigma -> alpha -> alpha -> alpha) -> alpha -> alpha))
     $
+]
+
+#slide(title: [Properties of $lambda2$])[
+
+  #v(-.5em)
+
+  - Most properties of $lambdar$ still hold in $lambda2$.
+    - e.g., uniqueness, preservation, progress, strong normalization
+
+  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambda2$.
+    - Without type annotations (i.e., in Curry stype instead of Church style), typability and type checking of $lambda2$ are also undecidable.
+
+  - Expressiveness: primitive recursive functions @Fortune1983 ($0, ksucc, pi_i, compose, rho$)
+    - Self-application is typable in $lambda2$:
+      $
+        abstl(x : rho, x thin rho thin x) : rho -> rho where rho equiv abstp(alpha : *, alpha -> alpha)
+      $
+    - Example:
+    $
+      m^n defeq abstl(m : knat, abstl(n : knat, abstl(alpha : *, n (alpha -> alpha) (m alpha))))
+    $
+  #v(-.5em)
 ]
 
 #overview

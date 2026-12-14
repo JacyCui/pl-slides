@@ -160,7 +160,7 @@
     - strong nomalising = no infinite reduction paths
     - weak normalizing = reducible to a $beta$ normal form
 
-  - Expressiveness: _extended polynomials_ @stlc-expressiveness
+  - Expressiveness: _extended polynomials_ @Mateusz2007 ($0, 1, +, *, pi_i, mono("ifzero"), compose$)
     - Self-application (i.e., $M M$) is not typable in $lambdar$ .
 ]
 

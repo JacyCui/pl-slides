@@ -5,5 +5,22 @@
     "tinymist.systemFonts": false,
     "bibtex-tidy.options": {
         "blankLines": true,
+        "omit": [
+            "abstract",
+            "file",
+            "keywords"
+        ],
+        "duplicates": [
+            "key",
+            "doi"
+        ],
+        "curly": true,
+        "numeric": true,
+        "months": true,
+        "stripEnclosingBraces": true,
+        "dropAllCaps": true,
+        "sortFields": true,
+        "removeEmptyFields": true,
+        "escape": false,
     },
 }

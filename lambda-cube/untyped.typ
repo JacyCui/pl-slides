@@ -140,7 +140,7 @@
 )[
 
   - Natural numbers #footnote[
-      Church encoding @wiki-church for natural numbers.
+      Church encoding @Jansen2013 for natural numbers.
     ] help do something *repetitively*.
 
   $
