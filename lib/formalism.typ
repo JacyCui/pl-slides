@@ -11,8 +11,8 @@
 // pi abstraction
 #let abstp(x, M) = $Pi #x . thin #M$.body
 
-#let rule-name = smallcaps
 #let mathsc(body) = text(font: "New Computer Modern", smallcaps(body))
+#let rule-name = mathsc
 
 // keywords & built-in funtions
 #let kw = math.mono

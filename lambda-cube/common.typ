@@ -70,17 +70,23 @@
 #let rType1 = rule-name("Type1")
 
 // rule names for typing
+#let rSort = rule-name("Sort")
 #let rVar = rule-name("Var")
+#let rWeak = rule-name("Weak")
+#let rForm = rule-name("Form")
 #let rAppl = rule-name("Appl")
 #let rAbst = rule-name("Abst")
-#let rForm = rule-name("Form")
 #let rAppl2 = rule-name("Appl2")
 #let rAbst2 = rule-name("Abst2")
+#let rConv = rule-name("Conv")
 
 // proof tree components
+#let p-sort = rule.with(name: rSort)
 #let p-var = rule.with(name: rVar)
+#let p-weak = rule.with(name: rWeak)
+#let p-form = rule.with(name: rForm)
 #let p-appl = rule.with(name: rAppl)
 #let p-abst = rule.with(name: rAbst)
-#let p-form = rule.with(name: rForm)
 #let p-appl2 = rule.with(name: rAppl2)
 #let p-abst2 = rule.with(name: rAbst2)
+#let p-conv = rule.with(name: rConv)
