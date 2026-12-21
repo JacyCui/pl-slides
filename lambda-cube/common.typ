@@ -43,7 +43,7 @@
 
   - Have a mathematical taste of familiar programming constructs
 
-  - Learn (part of) the theoretical foundation for mechanized proof
+  - Learn (part of) the theoretical foundation for mechanized proof @Nederpelt2014
 ]
 
 // notations

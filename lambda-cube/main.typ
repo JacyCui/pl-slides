@@ -22,6 +22,7 @@
 #include "simple-type.typ"
 #include "polymorphism.typ"
 #include "type-constructor.typ"
+#include "dependent-type.typ"
 
 #let bib = bibliography("references.bib")
 #bibliography-slide(bib)
