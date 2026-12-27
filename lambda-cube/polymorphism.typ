@@ -299,7 +299,7 @@
   - Expressiveness: primitive recursive functions @Fortune1983 ($0, ksucc, pi_i, compose, rho$)
     - Self-application is typable in $lambda2$:
       $
-        abstl(x : rho, x thin rho thin x) : rho -> rho where rho equiv abstp(alpha : *, alpha -> alpha)
+        abstl(x : sigma, x thin sigma thin x) : sigma -> sigma where sigma defeq abstp(alpha : *, alpha -> alpha)
       $
     - Example:
     $

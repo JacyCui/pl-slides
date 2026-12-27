@@ -122,6 +122,8 @@
 
     - Notation: We write $A -> B$ as a short hand for $abstp(x : A, B)$ if $x in.not FV(B)$.
 
+  // #pause
+
   - Full derivation tree:
 
   #align(center, text(size: .065em, prooftree(
@@ -493,6 +495,16 @@
     kcons & defeq abstl(k : knat, abstl(h : sigma, abstl(t : klist k, abstl(c, abstl(n, c thin k thin h thin (t thin c thin n)))))) \
   $
 
+]
+
+#slide(title: [Properties of $lambdap$])[
+  - Most properties of $lambdar$ still hold in $lambdap$.
+    - e.g., expressiveness, preservation, progress, strong normalization
+
+  - Uniqueness is up to conversion now (similar to $lambdawo$)
+
+  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambdap$.
+    - Without type annotations, typability and type checking of $lambdap$ are also undecidable @Dowek2023.
 ]
 
 #overview
