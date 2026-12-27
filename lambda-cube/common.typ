@@ -5,7 +5,7 @@
 // system names
 #let lambdar = $lambda_->$.body
 #let lambda2 = $lambda 2$.body
-#let lambdap = $lambda P$.body
+#let lambdaP = $lambda P$.body
 #let lambdawo = $lambda underline(omega)$.body
 #let lambdaC = $lambda C$.body
 
@@ -15,7 +15,7 @@
   node((0, 0), $lambdar$, <lambdar>),
   // othogonal extensions
   node((0, 4), $lambda2$, <lambda2>),
-  node((4, 0), $lambdap$, <lambdap>),
+  node((4, 0), $lambdaP$, <lambdap>),
   node((1.8, 1.8), $lambdawo$, <lambdawo>),
   edge(<lambdar>, <lambda2>, "->", stroke: purple),
   edge(<lambdar>, <lambdap>, "->", stroke: purple),

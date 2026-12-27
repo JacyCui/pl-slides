@@ -1,7 +1,7 @@
 #import "common.typ": *
 
 #title-slide[
-  $lambdap$: Types Dependening on Terms
+  $lambdaP$: Types Dependening on Terms
 ]
 
 #slide(
@@ -18,7 +18,7 @@
       top: if y > 0 { 1pt },
     ),
     "Terms", "Types", "dependening on",
-    $lambdar$, uncover("2-", reddy($lambdap$)), "Terms",
+    $lambdar$, uncover("2-", reddy($lambdaP$)), "Terms",
     $lambda2$, $lambdawo$, "Types",
   ))
 
@@ -83,7 +83,7 @@
   $Gamma tack A : B'$,
 ))
 
-#slide(title: [Derivation Rules for $lambdap$ --- $rSort, rVar, rWeak, rConv$])[
+#slide(title: [Derivation Rules for $lambdaP$ --- $rSort, rVar, rWeak, rConv$])[
 
   #grayed(rule-set(
     sort,
@@ -97,7 +97,7 @@
   These four rules are identical to those in $lambdawo$ and share the insights.
 ]
 
-#slide(title: [Derivation Rules for $lambdap$ --- $rForm, rAppl, rAbst$])[
+#slide(title: [Derivation Rules for $lambdaP$ --- $rForm, rAppl, rAbst$])[
 
   #grayed(rule-set(
     row-gutter: 1.6em,
@@ -116,7 +116,7 @@
 
 ]
 
-#slide(title: [An Example Derivation in $lambdap$])[
+#slide(title: [An Example Derivation in $lambdaP$])[
 
   - Example: $A : *, P : A -> * tack abstl(x : A, abstl(y : P x, y)) : abstp(x : A, P x -> P x)$
 
@@ -478,7 +478,7 @@
 
 ]
 
-#slide(title: [An Example Program in $lambdap$])[
+#slide(title: [An Example Program in $lambdaP$])[
 
   - List with length:
 
@@ -497,14 +497,14 @@
 
 ]
 
-#slide(title: [Properties of $lambdap$])[
-  - Most properties of $lambdar$ still hold in $lambdap$.
+#slide(title: [Properties of $lambdaP$])[
+  - Most properties of $lambdar$ still hold in $lambdaP$.
     - e.g., expressiveness, preservation, progress, strong normalization
 
   - Uniqueness is up to conversion now (similar to $lambdawo$)
 
-  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambdap$.
-    - Without type annotations, typability and type checking of $lambdap$ are also undecidable @Dowek2023.
+  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambdaP$.
+    - Without type annotations, typability and type checking of $lambdaP$ are also undecidable @Dowek2023.
 ]
 
 #overview
