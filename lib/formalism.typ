@@ -13,6 +13,7 @@
 
 #let mathsc(body) = text(font: "New Computer Modern", smallcaps(body))
 #let rule-name = mathsc
+#let rule-label(body) = text(style: "italic", body)
 
 // keywords & built-in funtions
 #let kw = math.mono

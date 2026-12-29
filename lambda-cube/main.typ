@@ -24,6 +24,16 @@
 #include "type-constructor.typ"
 #include "dependent-type.typ"
 #include "construction.typ"
+#include "curry-howard.typ"
+
+#slide(title: [Further Reading])[
+
+  - Type Theory and Formal Proof: An Introduction @Nederpelt2014
+
+  - Introduction to the Calculus of Inductive Constructions @Paulin2015
+
+  - Calculus of Inductive Constructions @CoqRefman811CIC
+]
 
 #let bib = bibliography("references.bib")
 #bibliography-slide(bib)

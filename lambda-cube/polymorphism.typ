@@ -296,15 +296,14 @@
   - Inhabitation decidable in $lambdar$ is no longer decidable in $lambda2$.
     - Without type annotations (i.e., in Curry stype instead of Church style), typability and type checking of $lambda2$ are also undecidable.
 
-  - Expressiveness: primitive recursive functions @Fortune1983 ($0, ksucc, pi_i, compose, rho$)
-    - Self-application is typable in $lambda2$:
+  - Expressiveness: beyond primitive recursive functions @Fortune1983 ($0, ksucc, pi_i, compose, rho$)
+    - Ackerman function @wiki-ackerman is typable in $lambda2$:
       $
-        abstl(x : sigma, x thin sigma thin x) : sigma -> sigma where sigma defeq abstp(alpha : *, alpha -> alpha)
+         sans("ack") defeq & abstl(m : knat, m thin (knat -> knat) sans("step") ksucc) where \
+        sans("step") defeq & abstl(g : knat -> knat, abstl(n : knat, n knat g thin (g kone)))
       $
-    - Example:
-    $
-      m^n defeq abstl(m : knat, abstl(n : knat, abstl(alpha : *, n (alpha -> alpha) (m alpha))))
-    $
+    - $A_(m+1) (n+1) = A_m (A_(m+1) (n))$, $A_0 (n) = n + 1$, $A_(m+1) (0) = A_m (1)$
+
   #v(-.5em)
 ]
 
