@@ -13,7 +13,7 @@
   axes: (ltr, btt),
   // origin
   node((0, 0), $lambdar$, <lambdar>),
-  // othogonal extensions
+  // orthogonal extensions
   node((0, 4), $lambda2$, <lambda2>),
   node((4, 0), $lambdaP$, <lambdap>),
   node((1.8, 1.8), $lambdawo$, <lambdawo>),
@@ -41,9 +41,9 @@
 
   #align(center, lambda-cube)
 
-  - Have a mathematical taste of familiar programming constructs
+  - Explore the mathematics behind familiar programming constructs
 
-  - Learn (part of) the theoretical foundation for mechanized proof @Nederpelt2014
+  - Learn some of the theoretical foundations of mechanized proof @Nederpelt2014
 ]
 
 // notations
@@ -90,3 +90,4 @@
 #let p-appl2 = rule.with(name: rAppl2)
 #let p-abst2 = rule.with(name: rAbst2)
 #let p-conv = rule.with(name: rConv)
+#let p-temp(label) = rule.with(label: label)

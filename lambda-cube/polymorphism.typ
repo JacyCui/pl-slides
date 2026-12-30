@@ -17,14 +17,14 @@
 
   #pause
 
-  - _First-order abstraction_ lets *terms dependening on terms*:
+  - _First-order abstraction_ allows *terms to depend on terms*:
   $
     "the term" abstl(x : sigma, M) "depends on the term" x
   $
 ]
 
 #slide(
-  title: [Terms Dependening on Types],
+  title: [Terms Depending on Types],
 )[
 
   $
@@ -38,7 +38,7 @@
   #pause
   #pause
 
-  - _Second-order abstraction_ lets *terms dependening on types*:
+  - _Second-order abstraction_ allows *terms to depend on types*:
   $
     "the term" abstl(alpha : *, M) "depends on the type" alpha
   $
@@ -88,9 +88,9 @@
       align: center,
       columns: (4fr, 1fr, 4fr),
       row-gutter: .5em,
-      $abstl(alpha : *, abstl(x : alpha, x))$, $:$, $abstp(alpha : *, * -> alpha -> alpha)$,
+      $abstl(alpha : *, abstl(x : alpha, x))$, $:$, $abstp(alpha : *, alpha -> alpha)$,
       rotate(90deg, $equiv$), "", rotate(90deg, $equiv$),
-      $abstl(beta : *, abstl(x : beta, x))$, $:$, $abstp(beta : *, * -> beta -> beta)$,
+      $abstl(beta : *, abstl(x : beta, x))$, $:$, $abstp(beta : *, beta -> beta)$,
     )
 ]
 
@@ -157,7 +157,7 @@
 #let formation = prooftree(rule(
   name: rForm,
   $Gamma tack diamond.small$,
-  $FV(sigma) in kdom(Gamma)$,
+  $FV(sigma) subset.eq kdom(Gamma)$,
   $Gamma tack sigma : *$,
 ))
 
@@ -200,36 +200,51 @@
 ]
 
 #slide(title: [The System $lambda2$ --- A Derivation Example])[
-  #align(center, text(size: .6em, prooftree(
+
+  #set text(size: .75em)
+  #set align(center)
+
+  #prooftree(
     p-appl2(
       p-abst2(
         p-abst(
           p-abst(
-            p-appl(
-              p-var(
-                $alpha : * , f : alpha -> alpha tack f : alpha -> alpha$,
-              ),
-              p-appl(
-                p-var(
-                  $alpha : * , f : alpha -> alpha tack f : alpha -> alpha$,
-                ),
-                p-var(
-                  $alpha : * , x : alpha tack x : alpha$,
-                ),
-                $alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$,
-              ),
-              $alpha : * , f : alpha -> alpha, x : alpha tack f(f x) : alpha$,
-            ),
-            $alpha : * , f : alpha -> alpha tack abstl(x : alpha, f (f x)) : alpha -> alpha$,
+            p-temp("(1)")($knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f(f x) : alpha$),
+            $knat : *, alpha : * , f : alpha -> alpha tack abstl(x : alpha, f (f x)) : alpha -> alpha$,
           ),
-          $alpha : * tack abstl(f : alpha -> alpha, abstl(x : alpha, f (f x))) : (alpha -> alpha) -> alpha -> alpha$,
+          $knat : *, alpha : * tack abstl(f : alpha -> alpha, abstl(x : alpha, f (f x))) : (alpha -> alpha) -> alpha -> alpha$,
         ),
-        $emptyset tack abstl(alpha : *, abstl(f : alpha -> alpha, abstl(x : alpha, f (f x)))) : abstp(alpha : *, (alpha -> alpha) -> alpha -> alpha)$,
+        $knat : * tack abstl(alpha : *, abstl(f : alpha -> alpha, abstl(x : alpha, f (f x)))) : abstp(alpha : *, (alpha -> alpha) -> alpha -> alpha)$,
       ),
       p-form($knat : * tack knat : *$),
       $knat : * tack (abstl(alpha : *, abstl(f : alpha -> alpha, abstl(x : alpha, f (f x))))) knat : (knat -> knat) -> knat -> knat$,
     ),
-  )))
+  )
+
+  #v(1em)
+
+  #prooftree(p-appl(
+    label: "(1)",
+    p-var(
+      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+    ),
+    p-temp("(2)")($knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$),
+    $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f(f x) : alpha$,
+  ))
+
+  #v(1em)
+
+  #prooftree(p-appl(
+    label: "(2)",
+    p-var(
+      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+    ),
+    p-var(
+      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack x : alpha$,
+    ),
+    $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$,
+  ))
+
 ]
 
 #slide(
@@ -244,7 +259,7 @@
        kbool & defeq uncover("2-", abstp(alpha : *, alpha -> alpha -> alpha)) \
     $
 
-  - Natural Type:
+  - Natural Number Type:
     $
          n & defeq abstl(alpha : *, abstl(f : alpha -> alpha, abstl(x : alpha, f^n x))) \
       knat & defeq uncover("3-", abstp(alpha : *, (alpha -> alpha) -> alpha -> alpha)) \
@@ -263,8 +278,8 @@
 
   - Sum Type:
     $
-       kleft (M : sigma) tuple(tau) & defeq abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, l M))) \
-      kright tuple(sigma) (N : tau) & defeq abstp(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, r N))) \
+       kleft (M : sigma) tuple(tau) & defeq abstl(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, l M))) \
+      kright tuple(sigma) (N : tau) & defeq abstl(alpha : *, abstl(l : sigma -> alpha, abstl(r : tau -> alpha, r N))) \
                         sigma + tau & defeq uncover("3-", abstp(alpha : *, (sigma -> alpha) -> (tau -> alpha) -> alpha)) \
     $
 ]
@@ -293,11 +308,11 @@
   - Most properties of $lambdar$ still hold in $lambda2$.
     - e.g., uniqueness, preservation, progress, strong normalization
 
-  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambda2$.
-    - Without type annotations (i.e., in Curry stype instead of Church style), typability and type checking of $lambda2$ are also undecidable.
+  - Inhabitation, which is decidable in $lambdar$, is undecidable in $lambda2$.
+    - Without type annotations (i.e., in Curry style instead of Church style), typability and type checking of $lambda2$ are also undecidable.
 
   - Expressiveness: beyond primitive recursive functions @Fortune1983 ($0, ksucc, pi_i, compose, rho$)
-    - Ackerman function @wiki-ackerman is typable in $lambda2$:
+    - Ackermann function @wiki-ackerman is typable in $lambda2$:
       $
          sans("ack") defeq & abstl(m : knat, m thin (knat -> knat) sans("step") ksucc) where \
         sans("step") defeq & abstl(g : knat -> knat, abstl(n : knat, n knat g thin (g kone)))

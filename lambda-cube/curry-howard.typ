@@ -19,7 +19,7 @@
     uncover("2-", $arrow.t.b$), "", uncover("2-", $arrow.t.b$),
     uncover("2-", [proof object $b$]), uncover("2-", [of]), uncover("2-", [proposition $B$]),
     [], [], [],
-    uncover("3-", [type $B$ is inhabited]), uncover("3-", $<==>$), uncover("3-", [proposition $B$ is true]),
+    uncover("3-", [type $B$ is inhabited]), uncover("3-", $<==>$), uncover("3-", [proposition $B$ is provable]),
   )
 
 ]
@@ -36,12 +36,12 @@
     - Connectives: $not, or, and, =>$
 
   - Intuitionistic Logic (compared to Classical Logic)
-    - For any true statement there has to be a constructive proof!
+    - For any provable statement there has to be a constructive proof!
       - No law of excluded middle (i.e., $A or not A$ is always true).
       - No double negation elimination (i.e., $not (not A) equiv A$).
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Sets (i.e., Unary Predicates)])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Sets])[
 
   #grid(
     align: center,
@@ -76,7 +76,7 @@
 
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Predicates])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Predicates])[
 
   - A predicate $P$ is a function from a _set_ $S$ to _the set of all propositions_.
 
@@ -127,7 +127,7 @@
   $Gamma tack abstl(x : A, M) : A -> B$,
 ))
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Implication])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Implication])[
 
   #cols(columns: (1fr, 1fr))[
     #align(center)[*Logic*]
@@ -162,7 +162,7 @@
   $Gamma tack f A : A$,
 ))
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Absurdity & Negation])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Absurdity & Negation])[
 
   #cols(columns: (1fr, 1fr))[
     #align(center)[*Logic*]
@@ -188,18 +188,20 @@
     #uncover("4-", grayed(text(size: .8em, absurd-abstraction)))
   ]
 
-  - We need $lambda2$ to have _absurdity_ (i.e., contradiction) and _negation_.
+  #uncover("5-")[
+    - This encoding of _absurdity_ (i.e., contradiction) and _negation_ needs $lambda2$.
+  ]
 
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Conjunction])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Conjunction])[
 
   - Review of pairs in $lambda2$:
   $
     pair(a : A, b : B) : A times B defeq & abstl(C : *, abstl(p : A -> B -> C, p thin a thin b)) \
                          A times B defeq & abstp(C : *, (A -> B -> C) -> C) \
-                              kfst defeq & abstl(p : A + B, p thin A thin (abstl(a : A, abstl(b : B, a)))) \
-                              ksnd defeq & abstl(p : A + B, p thin B thin (abstl(a : A, abstl(b : B, b)))) \
+                              kfst defeq & abstl(p : A times B, p thin A thin (abstl(a : A, abstl(b : B, a)))) \
+                              ksnd defeq & abstl(p : A times B, p thin B thin (abstl(a : A, abstl(b : B, b)))) \
   $
 
   #pause
@@ -259,7 +261,7 @@
   $Gamma tack ksnd p : B$,
 ))
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Conjunction])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Conjunction])[
 
   #cols(columns: (1fr, 1fr))[
     #align(center)[*Logic*]
@@ -290,7 +292,7 @@
 
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Disjunction])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Disjunction])[
 
   - Review of $keither$ in $lambda2$:
   $
@@ -335,7 +337,7 @@
   name: rule-name[$or$-Elim],
   $Gamma tack A or B$,
   $Gamma tack A => C$,
-  $Gamma tack A => C$,
+  $Gamma tack B => C$,
   $Gamma tack C$,
 ))
 
@@ -357,11 +359,11 @@
   label: rule-label[($+$-appl)],
   $Gamma tack e : A + B$,
   $Gamma tack l : A -> C$,
-  $Gamma tack r : A -> C$,
-  $Gamma tack kmatch e kwith l | r : B$,
+  $Gamma tack r : B -> C$,
+  $Gamma tack kmatch e kwith l | r : C$,
 ))
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Conjunction])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Disjunction])[
 
   #v(-1em)
 
@@ -369,7 +371,7 @@
     #align(center)[*Logic*]
     #grayed(
       $
-        A and B
+        A or B
       $,
     )
     #grayed(text(size: .7em, rule-set(
@@ -396,7 +398,7 @@
 
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Biimplication])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Biimplication])[
 
   #cols(columns: (1fr, 1fr))[
     #align(center)[*Logic*]
@@ -442,7 +444,7 @@
   $Gamma tack abstl(x : S, M) : abstp(x : S, P x)$,
 ))
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Universal Quantification])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Universal Quantification])[
 
   #cols(columns: (1fr, 1fr))[
     #align(center)[*Logic*]
@@ -468,7 +470,7 @@
     )))
   ]
 
-  - We need $lambdaP$ to have _universal quantification_.
+  - This encoding of _universal quantification_ needs $lambdaP$.
 
 ]
 
@@ -515,7 +517,7 @@
 ))
 
 #slide(
-  title: [Encoding of Logic Notions in $lambdaC$ --- Existential Quantification],
+  title: [Encoding Logical Notions in $lambdaC$ --- Existential Quantification],
   subslides: 5,
 )[
 
@@ -546,11 +548,11 @@
   ]
 
   #uncover("4-")[
-    - We need $lambdawo$ to have _existantial quantification_.
+    - We need $lambda2$ and $lambdaP$ to have _existential quantification_.
   ]
 ]
 
-#slide(title: [Encoding of Logic Notions in $lambdaC$ --- Summary])[
+#slide(title: [Encoding Logical Notions in $lambdaC$ --- Summary])[
 
   #set text(size: .8em)
 
@@ -625,7 +627,7 @@
     [$lambda2$], [provably total in $"PA"_2$ \ (beyond primitive recursion)], $"IPROP"2$,
     [$lambda omega$], [provably total in $"PA"_omega$], $"IPROP"omega$,
     [$lambdaP$], [extended polynomials], $"IPRED"_(->,forall)$,
-    [$lambdaC$], [provably total in $"HA"_omega$], [IPRED$omega$],
+    [$lambdaC$], [provably total in $"PA"_omega$], [IPRED$omega$],
   )
 
 ]
@@ -634,9 +636,9 @@
 
   - The addition of an axiom:
     $
-      "EM" : & abstp(alpha : *, alpha or not alpha)     & comment("law of excluded middle") \
-        "or" &                                          &                                   \
-      "DN" : & abstp(alpha : *, not not alpha -> alpha) & comment("law of double negation")
+      "EM" : & abstp(alpha : *, alpha or not alpha)     &             comment("excluded middle") \
+        "or" &                                          &                                        \
+      "DN" : & abstp(alpha : *, not not alpha -> alpha) & comment("double-negation elimination")
     $
 ]
 

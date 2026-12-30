@@ -15,8 +15,10 @@
 #let rule-name = mathsc
 #let rule-label(body) = text(style: "italic", body)
 
-// keywords & built-in funtions
+// keywords & built-in functions
 #let kw = math.mono
+
+#let kerror = kw("Error")
 
 #let kdom = kw("dom")
 

@@ -16,8 +16,8 @@
   #pause
 
   Intuition about $lambda$ terms:
-  - $abstl(x, x^2 + 1)$ represents $f(x) = x^2 + 1$, which abstlracts a computation
-  - $(abstl(x, x^2 + 1)) 5 = 5^2 + 1$ is like function applictaion $f(5) = 5^2 + 1$
+  - $abstl(x, x^2 + 1)$ represents $f(x) = x^2 + 1$, which abstracts a computation
+  - $(abstl(x, x^2 + 1)) 5 = 5^2 + 1$ is like function application $f(5) = 5^2 + 1$
 
   #pause
 
@@ -43,11 +43,11 @@
 
   #pause
 
-  Names of bounded variables doesn't matter (#greeny[$alpha$-equivalence]):
+  Names of bound variables do not matter (#greeny[$alpha$-equivalence]):
   $
     abstl(x, M) equiv abstl(y, M[x := y]) where y "is fresh"
   $
-  and $M[x := N]$ substitutes every free occurrence of $x$ in $M$ with $N$.
+  and $M[x := N]$ _substitutes_ every free occurrence of $x$ in $M$ with $N$.
 
   #pause
 
@@ -107,12 +107,12 @@
 
   Beta equivalence:
   $
-    M betaeq N iff M betatoto N or N betatoto M where betatoto "is zero or more steps of" betato
+    M betaeq N iff exists P. thin M betatoto P and N betatoto P where betatoto "is zero or more steps of" betato
   $
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Booleans],
+  title: [Programming with $lambda$-Calculus --- Booleans],
   subslides: 6,
 )[
 
@@ -135,7 +135,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  title: [Programming with $lambda$-Calculus --- Natural Numbers],
   subslides: 2,
 )[
 
@@ -154,7 +154,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  title: [Programming with $lambda$-Calculus --- Natural Numbers],
   subslides: 7,
 )[
 
@@ -176,7 +176,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Pairs],
+  title: [Programming with $lambda$-Calculus --- Pairs],
   subslides: 4,
 )[
 
@@ -200,7 +200,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Natural Numbers],
+  title: [Programming with $lambda$-Calculus --- Natural Numbers],
   subslides: 5,
 )[
 
@@ -210,7 +210,7 @@
       \
       \
       kpred & defeq uncover("2-", abstl(n, kfst (n facc pair(kzero, kzero)))) \
-      uncover("2-", where facc & defeq abstl(p, pair(ksnd p, ksucc (kfst p)))) \
+      uncover("2-", where facc & defeq abstl(p, pair(ksnd p, ksucc (ksnd p)))) \
       ksub & defeq uncover("3-", abstl(m, abstl(n, n kpred m))) \
       kle & defeq uncover("4-", abstl(m, abstl(n, kiszero (ksub m thin n)))) \
       keq & defeq uncover("5-", abstl(m, abstl(n, kand (kle m thin n) (kle n thin m)))) \
@@ -221,7 +221,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Tuples],
+  title: [Programming with $lambda$-Calculus --- Tuples],
   subslides: 3,
 )[
 
@@ -240,7 +240,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Either],
+  title: [Programming with $lambda$-Calculus --- Either],
   subslides: 4,
 )[
 
@@ -263,7 +263,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Lists],
+  title: [Programming with $lambda$-Calculus --- Lists],
   subslides: 3,
 )[
 
@@ -280,7 +280,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Lists],
+  title: [Programming with $lambda$-Calculus --- Lists],
   subslides: 6,
 )[
 
@@ -323,7 +323,7 @@
 }
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Trees],
+  title: [Programming with $lambda$-Calculus --- Trees],
   subslides: 2,
 )[
 
@@ -336,7 +336,7 @@
 ]
 
 #slide(
-  title: [Programing with $lambda$-Calculus --- Trees],
+  title: [Programming with $lambda$-Calculus --- Trees],
   subslides: 5,
 )[
   $
@@ -354,7 +354,7 @@
   $
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Trees])[
+#slide(title: [Programming with $lambda$-Calculus --- Trees])[
   $
            klb & defeq abstl(t, kfst (t thin facc pair(kempty, kempty) )) \
     where facc & defeq abstl(x, abstl(l, abstl(r, pair(ksnd l, knode x thin (ksnd l) thin (ksnd r))))) \
@@ -365,16 +365,16 @@
 
 #let kfact = kw("fact")
 
-#slide(title: [Programing with $lambda$-Calculus --- General Recursion])[
+#slide(title: [Programming with $lambda$-Calculus --- General Recursion])[
   - Goal:
     $
-      kfact betaeq abstl(n, kif (kiszero n) kthen kzero kelse (kmul n thin (kfact (kpred n))))
+      kfact betaeq abstl(n, kif (kiszero n) kthen kone kelse (kmul n thin (kfact (kpred n))))
     $
 
   #pause
 
   $
-    kfact betaeq purply(underbracket(abstl(f, abstl(n, kif (kiszero n) kthen kzero kelse (kmul n thin (f (kpred n))))), F)) kfact
+    kfact betaeq purply(underbracket(abstl(f, abstl(n, kif (kiszero n) kthen kone kelse (kmul n thin (f (kpred n))))), F)) kfact
   $
 
   #pause
@@ -389,7 +389,7 @@
   - Implementation: $kfact defeq Y F$
 ]
 
-#slide(title: [Programing with $lambda$-Calculus --- Primitive Recursion])[
+#slide(title: [Programming with $lambda$-Calculus --- Primitive Recursion])[
   - Another way to define $kfact$:
     $
            kfact & defeq abstl(n, ksnd (n facc pair(kzero, kone))) \

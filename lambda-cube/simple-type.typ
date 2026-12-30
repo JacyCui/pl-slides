@@ -21,7 +21,7 @@
 
   #pause
 
-  - _Arrow types_ arrow types represent function types.
+  - _Arrow types_ represent function types.
     - e.g., $knat -> kbool$ for all functions from naturals to booleans.
 ]
 
@@ -35,7 +35,7 @@
 
   #pause
 
-  - A _statement_ is of form $M : sigma$ where $M$ is called the _subject_ and $sigma$ the _type_.
+  - A _statement_ has the form $M : sigma$, with _subject_ $M$ and _type_ $sigma$.
     - A _declaration_ is a statement with a _variable_ as _subject_.
 
   #pause
@@ -74,7 +74,7 @@
     application,
   )))
 
-  - $M in Lambda_TT$ is a _legal_ $lambdar$-term if there exists context $Gamma$ and type $rho$ such that
+  - $M in Lambda_TT$ is a _legal_ $lambdar$-term if there exist a context $Gamma$ and a type $rho$, s.t.,
   $
     Gamma tack M : rho
   $
@@ -107,7 +107,7 @@
 
 #slide(title: [A Derivation Example of $lambdar$])[
 
-  - A type derivation tree (a logic view):
+  - A type derivation tree (a logical view):
 
   #prooftree(
     p-abst(
@@ -148,17 +148,17 @@
 
 #slide(title: [Properties of $lambdar$])[
 
-  - Typability, type checking and inhabitation are decitable for $lambdar$.
+  - Typability, type checking and inhabitation are decidable for $lambdar$.
 
   - Uniqueness: $Gamma tack M : sigma and Gamma tack M : tau => sigma equiv tau$
 
   - Preservation: $Gamma tack L : rho and L -> L' => Gamma tack L' : rho$
 
-  - Porgress: $Gamma tack L : rho => exists L' . thin L -> L' or L "is in" beta "normal form"$
+  - Progress: $emptyset tack L : rho => (exists L' . thin L -> L') or L "is a value"$
 
-  - Strong Normalization: a _legal_ $lambdar$-term is strong nomalising.
-    - strong nomalising = no infinite reduction paths
-    - weak normalizing = reducible to a $beta$ normal form
+  - Strong Normalization: a _legal_ $lambdar$-term is strongly normalizing.
+    - strongly normalizing = no infinite reduction paths
+    - weakly normalizing = reducible to a $beta$ normal form
 
   - Expressiveness: _extended polynomials_ @Mateusz2007 ($0, 1, +, *, pi_i, mono("ifzero"), compose$)
     - Self-application (i.e., $M M$) is not typable in $lambdar$ .

@@ -1,7 +1,7 @@
 #import "common.typ": *
 
 #title-slide[
-  $lambdawo$: Types Dependening on Types
+  $lambdawo$: Types Depending on Types
 ]
 
 #slide(
@@ -42,7 +42,7 @@
 
   #pause
 
-  - Example of kinds:
+  - Examples of kinds:
     $
       * wide * -> * wide * -> * -> * wide (* -> *) -> * wide (* -> *) -> * -> * quad ...
     $
@@ -208,28 +208,13 @@
 
   - Full derivation tree:
 
-  #text(size: .5em, align(center, prooftree(
+  #set text(size: .7em)
+  #set align(center)
+
+  #prooftree(
     p-appl(
       p-abst(
-        p-form(
-          p-var(
-            p-weak(
-              p-sort($emptyset tack * : square$),
-              p-sort($emptyset tack * : square$),
-              $beta : * tack * : square$,
-            ),
-            $beta : *, alpha : * tack alpha : *$,
-          ),
-          p-var(
-            p-weak(
-              p-sort($emptyset tack * : square$),
-              p-sort($emptyset tack * : square$),
-              $beta : * tack * : square$,
-            ),
-            $beta : *, alpha : * tack alpha : *$,
-          ),
-          $beta : *, alpha : * tack alpha -> alpha : *$,
-        ),
+        p-temp("(1)")($beta : *, alpha : * tack alpha -> alpha : *$),
         p-weak(
           p-form(
             p-sort($emptyset tack * : square$),
@@ -241,13 +226,35 @@
         ),
         $beta : * tack (abstl(alpha : *, alpha -> alpha)) : * -> *$,
       ),
-      p-var(
-        p-sort($emptyset tack * : square$),
-        $beta : * tack beta : *$,
-      ),
+      p-var(p-sort($emptyset tack * : square$), $beta : * tack beta : *$),
       $beta : * tack (abstl(alpha : *, alpha -> alpha)) beta : *$,
     ),
-  )))
+  )
+
+  #v(.5em)
+
+  #cols(columns: (auto, auto))[
+    #prooftree(
+      p-form(
+        label: "(1)",
+        p-temp("(2)")($beta : *, alpha : * tack alpha : *$),
+        p-temp("(2)")($beta : *, alpha : * tack alpha : *$),
+        $beta : *, alpha : * tack alpha -> alpha : *$,
+      ),
+    )
+  ][
+    #prooftree(
+      p-var(
+        label: "(2)",
+        p-weak(
+          p-sort($emptyset tack * : square$),
+          p-sort($emptyset tack * : square$),
+          $beta : * tack * : square$,
+        ),
+        $beta : *, alpha : * tack alpha : *$,
+      ),
+    )
+  ]
 
 ]
 
@@ -259,9 +266,9 @@
     ),
   )
 
-  - Insight: types may have $beta$-redex now (with proper type constructors)
+  - Insight: types may contain $beta$-redexes (with proper type constructors).
 
-  - $Gamma tack B': s$ is necessary since $B betaeq B'$ and the well-formedness of $B$ doesn't necessarily imply the well-formedness of $B'$.
+  - $Gamma tack B': s$ is necessary since $B betaeq B'$ and the well-formedness of $B$ do not necessarily imply the well-formedness of $B'$.
 
     - e.g., $beta -> gamma betaeq (abstl(alpha : *, beta -> gamma)) M$ for any $M$ (even evil ones)
 
@@ -275,36 +282,13 @@
 
   - Full derivation tree:
 
-  #text(size: .27em, align(center, prooftree(
+  #set text(size: .6em)
+  #set align(center)
+
+  #prooftree(
     p-conv(
       p-var(
-        p-appl(
-          p-abst(
-            p-var(
-              p-weak(
-                p-sort($emptyset tack * : square$),
-                p-sort($emptyset tack * : square$),
-                $beta : * tack * : square$,
-              ),
-              $beta : *, alpha : * tack alpha : *$,
-            ),
-            p-weak(
-              p-form(
-                p-sort($emptyset tack * : square$),
-                p-sort($emptyset tack * : square$),
-                $emptyset tack * -> * : square$,
-              ),
-              p-sort($emptyset tack * : square$),
-              $beta : * tack * -> * : square$,
-            ),
-            $beta : * tack (abstl(alpha : *, alpha)) : * -> *$,
-          ),
-          p-var(
-            p-sort($emptyset tack * : square$),
-            $beta : * tack beta : *$,
-          ),
-          $beta : * tack (abstl(alpha : *, alpha))beta : *$,
-        ),
+        p-temp("(1)")($beta : * tack (abstl(alpha : *, alpha))beta : *$),
         $beta : *, x : (abstl(alpha : *, alpha))beta tack x : (abstl(alpha : *, alpha))beta$,
       ),
       p-weak(
@@ -312,39 +296,46 @@
           p-sort($emptyset tack * : square$),
           $beta : * tack beta : *$,
         ),
-        p-appl(
-          p-abst(
-            p-var(
-              p-weak(
-                p-sort($emptyset tack * : square$),
-                p-sort($emptyset tack * : square$),
-                $beta : * tack * : square$,
-              ),
-              $beta : *, alpha : * tack alpha : *$,
-            ),
-            p-weak(
-              p-form(
-                p-sort($emptyset tack * : square$),
-                p-sort($emptyset tack * : square$),
-                $emptyset tack * -> * : square$,
-              ),
-              p-sort($emptyset tack * : square$),
-              $beta : * tack * -> * : square$,
-            ),
-            $beta : * tack (abstl(alpha : *, alpha)) : * -> *$,
-          ),
-          p-var(
-            p-sort($emptyset tack * : square$),
-            $beta : * tack beta : *$,
-          ),
-          $beta : * tack (abstl(alpha : *, alpha))beta : *$,
-        ),
+        p-temp("(1)")($beta : * tack (abstl(alpha : *, alpha))beta : *$),
         $beta : *, x : (abstl(alpha : *, alpha))beta tack beta : *$,
       ),
       $(abstl(alpha : *, alpha))beta betaeq beta$,
       $beta : *, x : (abstl(alpha : *, alpha))beta tack x : beta$,
     ),
-  )))
+  )
+
+  #v(1em)
+
+  #prooftree(
+    p-appl(
+      label: "(1)",
+      p-abst(
+        p-var(
+          p-weak(
+            p-sort($emptyset tack * : square$),
+            p-sort($emptyset tack * : square$),
+            $beta : * tack * : square$,
+          ),
+          $beta : *, alpha : * tack alpha : *$,
+        ),
+        p-weak(
+          p-form(
+            p-sort($emptyset tack * : square$),
+            p-sort($emptyset tack * : square$),
+            $emptyset tack * -> * : square$,
+          ),
+          p-sort($emptyset tack * : square$),
+          $beta : * tack * -> * : square$,
+        ),
+        $beta : * tack (abstl(alpha : *, alpha)) : * -> *$,
+      ),
+      p-var(
+        p-sort($emptyset tack * : square$),
+        $beta : * tack beta : *$,
+      ),
+      $beta : * tack (abstl(alpha : *, alpha))beta : *$,
+    ),
+  )
 ]
 
 #slide(title: [Properties of $lambdawo$])[

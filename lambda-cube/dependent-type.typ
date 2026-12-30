@@ -1,11 +1,11 @@
 #import "common.typ": *
 
 #title-slide[
-  $lambdaP$: Types Dependening on Terms
+  $lambdaP$: Types Depending on Terms
 ]
 
 #slide(
-  title: [The Missing Puzzle],
+  title: [The Missing Piece],
   subslides: 3,
 )[
 
@@ -17,7 +17,7 @@
       left: if x > 0 { 1pt },
       top: if y > 0 { 1pt },
     ),
-    "Terms", "Types", "dependening on",
+    "Terms", "Types", "depending on",
     $lambdar$, uncover("2-", reddy($lambdaP$)), "Terms",
     $lambda2$, $lambdawo$, "Types",
   ))
@@ -26,7 +26,7 @@
 
   #pause
 
-  - Types dependening on terms:
+  - Types depending on terms:
     $
       abstp(x : A, B) where A : * "and" x in FV(B)
     $
@@ -108,7 +108,7 @@
 
   #pause
 
-  - $->$-types are _upgraded_ to $Pi$-types (i.e, abstractions over types).
+  - $->$-types are _upgraded_ to $Pi$-types (i.e., abstractions over types).
 
   #pause
 
@@ -122,379 +122,181 @@
 
     - Notation: We write $A -> B$ as a short hand for $abstp(x : A, B)$ if $x in.not FV(B)$.
 
-  // #pause
+  #pause
 
   - Full derivation tree:
+    - Let $Gamma equiv A : *, P : A -> *$ and $Delta equiv Gamma, x : A$.
 
-  #align(center, text(size: .065em, prooftree(
+  #set text(size: .8em)
+
+  #pause
+
+  #align(center, prooftree(
     p-abst(
       p-abst(
-        p-var(
-          p-appl(
-            p-weak(
-              p-var(
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack P : A -> *$,
-              ),
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack P : A -> *$,
-            ),
-            p-var(
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack x : A$,
-            ),
-            $A : *, P : A -> *, x : A tack P x : *$,
-          ),
-          $A : *, P : A -> *, x : A, y : P x tack y : P x$,
-        ),
-        p-form(
-          p-appl(
-            p-weak(
-              p-var(
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack P : A -> *$,
-              ),
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack P : A -> *$,
-            ),
-            p-var(
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack x : A$,
-            ),
-            $A : *, P : A -> *, x : A tack P x : *$,
-          ),
-          p-appl(
-            p-weak(
-              p-var(
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack P : A -> *$,
-              ),
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack P : A -> *$,
-            ),
-            p-var(
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack x : A$,
-            ),
-            $A : *, P : A -> *, x : A tack P x : *$,
-          ),
-          $A : *, P : A -> *, x : A tack P x -> P x : *$,
-        ),
-        $A : *, P : A -> *, x : A tack abstl(y : P x, y) : P x -> P x$,
+        p-temp("(1)")($Delta, y : P x tack y : P x$),
+        p-temp("(2)")($Delta tack P x -> P x : *$),
+        $Delta tack abstl(y : P x, y) : P x -> P x$,
       ),
       p-form(
-        p-weak(
-          p-var(
-            p-sort($emptyset tack * : square$),
-            $A : * tack A : *$,
-          ),
-          p-form(
-            p-var(
-              p-sort($emptyset tack * : square$),
-              $A : * tack A : *$,
-            ),
-            p-weak(
-              p-sort($emptyset tack * : square$),
-              p-sort($emptyset tack * : square$),
-              $A : * tack * : square$,
-            ),
-            $A : * tack A -> * : square$,
-          ),
-          $A : *, P : A -> * tack A : *$,
-        ),
-        p-form(
-          p-appl(
-            p-weak(
-              p-var(
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack P : A -> *$,
-              ),
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack P : A -> *$,
-            ),
-            p-var(
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack x : A$,
-            ),
-            $A : *, P : A -> *, x : A tack P x : *$,
-          ),
-          p-appl(
-            p-weak(
-              p-var(
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack P : A -> *$,
-              ),
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack P : A -> *$,
-            ),
-            p-var(
-              p-weak(
-                p-var(
-                  p-sort($emptyset tack * : square$),
-                  $A : * tack A : *$,
-                ),
-                p-form(
-                  p-var(
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack A : *$,
-                  ),
-                  p-weak(
-                    p-sort($emptyset tack * : square$),
-                    p-sort($emptyset tack * : square$),
-                    $A : * tack * : square$,
-                  ),
-                  $A : * tack A -> * : square$,
-                ),
-                $A : *, P : A -> * tack A : *$,
-              ),
-              $A : *, P : A -> *, x : A tack x : A$,
-            ),
-            $A : *, P : A -> *, x : A tack P x : *$,
-          ),
-          $A : *, P : A -> *, x : A tack P x -> P x : *$,
-        ),
-        $A : *, P : A -> * tack abstp(x : A, P x -> P x) : *$,
+        p-temp("(3)")($Gamma tack A : *$),
+        p-temp("(2)")($Delta tack P x -> P x : *$),
+        $Gamma tack abstp(x : A, P x -> P x) : *$,
       ),
-      $A : *, P : A -> * tack abstl(x : A, abstl(y : P x, y)) : abstp(x : A, P x -> P x)$,
+      $Gamma tack abstl(x : A, abstl(y : P x, y)) : abstp(x : A, P x -> P x)$,
+    ),
+  ))
+
+  #cols(columns: (1fr, 2fr))[
+    #uncover("3-4", align(center, prooftree(
+      p-var(
+        label: "(1)",
+        p-temp("(4)")($Delta tack P x : *$),
+        $Delta, y : P x tack y : P x$,
+      ),
+    )))
+  ][
+    #uncover("4-", align(center, prooftree(
+      p-form(
+        label: "(2)",
+        p-temp("(4)")($Delta tack P x : *$),
+        p-weak(
+          p-temp("(4)")($Delta tack P x : *$),
+          p-temp("(4)")($Delta tack P x : *$),
+          $Delta, z : P x tack P x : *$,
+        ),
+        $Delta tack P x -> P x : *$,
+      ),
+    )))
+  ]
+]
+
+#slide(title: [An Example Derivation in $lambdaP$ --- Prove (3)])[
+
+  - Full derivation tree:
+    - Let $Gamma equiv A : *, P : A -> *$ and $Delta equiv Gamma, x : A$.
+
+  #set text(size: .8em)
+
+  #align(center, prooftree(
+    p-weak(
+      label: "(3)",
+      p-temp("(5)")($A : * tack A : *$),
+      p-temp("(6)")(
+        $A : * tack A -> * : square$,
+      ),
+      $Gamma tack A : *$,
+    ),
+  ))
+
+  #cols(columns: (1fr, 2fr))[
+    #uncover("2-", align(center, prooftree(
+      p-var(
+        label: "(5)",
+        p-sort($emptyset tack * : square$),
+        $A : * tack A : *$,
+      ),
+    )))
+  ][
+    #uncover("2-", align(center, prooftree(
+      p-form(
+        label: "(6)",
+        p-temp("(5)")($A : * tack A : *$),
+        p-temp("(7)")($A : *, z : A tack * : square$),
+        $A : * tack A -> * : square$,
+      ),
+    )))
+  ]
+
+  #uncover("3-", align(center, prooftree(
+    p-weak(
+      label: "(7)",
+      p-weak(
+        p-sort($emptyset tack * : square$),
+        p-sort($emptyset tack * : square$),
+        $A : * tack * : square$,
+      ),
+      p-temp("(5)")($A : * tack A : *$),
+      $A : *, z : A tack * : square$,
     ),
   )))
+]
+
+#slide(title: [An Example Derivation in $lambdaP$ --- Prove (4)])[
+
+  - Let $Gamma equiv A : *, P : A -> *$ and $Delta equiv Gamma, x : A$.
+
+  #set text(size: .8em)
+
+  #align(center, prooftree(
+    p-appl(
+      label: "(4)",
+      p-weak(
+        p-var(
+          p-temp("(6)")($A : * tack A -> * : square$),
+          $Gamma tack P : A -> *$,
+        ),
+        p-temp("(3)")($Gamma tack A : *$),
+        $Delta tack P : A -> *$,
+      ),
+      p-var(
+        p-temp("(3)")($Gamma tack A : *$),
+        $Delta tack x : A$,
+      ),
+      $Delta tack P x : *$,
+    ),
+  ))
 
 ]
 
-#slide(title: [An Example Program in $lambdaP$])[
+#let kvec = kw("Vec")
+#let kmap = kw("map")
+#let kappend = kw("append")
 
-  - List with length:
+#slide(title: [Programming Example: Church-Encoding Vectors])[
 
   $
-    klist :& knat -> * \
-    [x_(k-1), ..., x_0] : klist k defeq & abstl(
-      c : (abstp(m : knat, sigma -> (klist m) -> (klist (ksucc m)))), \
-      & abstl(
-        n : klist kzero, \
-        & c thin (k-1) thin x_(k-1) thin ( ... thin (c thin 0 thin x_0 thin n) ... )
-      )
+    kvec A thin n defeq & abstp(
+      V : knat -> *, \
+      & V kzero -> \
+      & (abstp(k : knat, A -> V thin k -> V thin (ksucc k))) -> \
+      & V thin n
     ) \
-    knil & defeq abstl(c, abstl(n, n)) \
-    kcons & defeq abstl(k : knat, abstl(h : sigma, abstl(t : klist k, abstl(c, abstl(n, c thin k thin h thin (t thin c thin n)))))) \
+    [a_(n-1), dots, a_0] : quad & kvec A thin n \
+    defeq & abstl(V, abstl(z, abstl(s, s thin (n-1) thin a_(n-1) thin (s thin (n-2) thin a_(n-2) (dots (s kzero a_0 z) dots)))))\
+    knil A: quad & kvec A thin kzero \
+    defeq & abstl(V, abstl(z, abstl(s, z))) \
+    kcons A thin n : quad & A -> kvec A thin n -> kvec A thin (ksucc n) \
+    defeq & abstl(a, abstl(v, abstl(V, abstl(z, abstl(s, s thin n thin a thin (v thin V thin z thin s))))))
+  $
+]
+
+#slide(title: [Programming Example: Vector Operations])[
+
+  $
+    kmap A thin B thin n & : (A -> B) -> kvec A thin n -> kvec B thin n \
+    kmap A thin B thin n & defeq abstl(f, abstl(v, v thin (kvec B) thin (knil thin B) thin (abstl(i, abstl(a, abstl(r, kcons B thin i thin (f thin a) thin r)))))) \
+    kappend A thin m thin n & : kvec A thin m -> kvec A thin n -> kvec A thin (kadd m thin n) \
+    kappend A thin m thin n & defeq abstl(u, abstl(v, u thin (abstl(i, kvec A thin (kadd i thin n))) thin v thin (abstl(i, abstl(a, abstl(r, kcons A thin (kadd i thin n) thin a thin r)))))) \
   $
 
+  #whiteboard
+
+]
+
+#slide(title: [Programming Example: Vector Operations])[
+
+  $
+    khead A thin n & : kvec A thin (ksucc n) -> A \
+    khead A thin n & defeq abstl(v, v thin (abstl(i, A)) thin (kerror A) thin (abstl(i, abstl(a, abstl(r, a))))) \
+    ktail A thin n & : kvec A thin (ksucc n) -> kvec A thin n \
+    ktail A thin n & defeq abstl(
+                       v, kfst (v thin (abstl(i, kvec A thin (kpred i) times kvec A thin i)) thin pair(knil A, knil A) facc) \
+                       where facc & defeq abstl(i, abstl(a, abstl(r, pair(ksnd r, kcons A thin i thin a thin (ksnd r)))))
+                     ) \
+  $
+
+  #whiteboard
 ]
 
 #slide(title: [Properties of $lambdaP$])[
@@ -503,7 +305,7 @@
 
   - Uniqueness is up to conversion now (similar to $lambdawo$)
 
-  - Inhabitation decidable in $lambdar$ is no longer decidable in $lambdaP$.
+  - Inhabitation, which is decidable in $lambdar$, is undecidable in $lambdaP$.
     - Without type annotations, typability and type checking of $lambdaP$ are also undecidable @Dowek2023.
 ]
 

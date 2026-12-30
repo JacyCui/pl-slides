@@ -177,7 +177,7 @@
 
   - Uniqueness is up to conversion like in $lambdawo$ and $lambdaP$
 
-  - Expressiveness in computation is primitive recursive functions like in $lambda2$
+  - Expressiveness in computation is the same as $lambda omega$, which is beyond $lambda2$
 
   - Decidability is the same as $lambda2$ and $lambdaP$
     - With annotations: typability and type checking are decidable but inhabitation is undecidable
