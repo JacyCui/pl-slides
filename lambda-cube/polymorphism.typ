@@ -223,27 +223,31 @@
 
   #v(1em)
 
-  #prooftree(p-appl(
-    label: "(1)",
-    p-var(
-      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+  #prooftree(
+    p-appl(
+      label: rule-label("(1)"),
+      p-var(
+        $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+      ),
+      p-temp("(2)")($knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$),
+      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f(f x) : alpha$,
     ),
-    p-temp("(2)")($knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$),
-    $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f(f x) : alpha$,
-  ))
+  )
 
   #v(1em)
 
-  #prooftree(p-appl(
-    label: "(2)",
-    p-var(
-      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+  #prooftree(
+    p-appl(
+      label: rule-label("(2)"),
+      p-var(
+        $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f : alpha -> alpha$,
+      ),
+      p-var(
+        $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack x : alpha$,
+      ),
+      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$,
     ),
-    p-var(
-      $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack x : alpha$,
-    ),
-    $knat : *, alpha : * , f : alpha -> alpha, x : alpha tack f x : alpha$,
-  ))
+  )
 
 ]
 

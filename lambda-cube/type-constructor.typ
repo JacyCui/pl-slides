@@ -236,7 +236,7 @@
   #cols(columns: (auto, auto))[
     #prooftree(
       p-form(
-        label: "(1)",
+        label: rule-label("(1)"),
         p-temp("(2)")($beta : *, alpha : * tack alpha : *$),
         p-temp("(2)")($beta : *, alpha : * tack alpha : *$),
         $beta : *, alpha : * tack alpha -> alpha : *$,
@@ -245,7 +245,7 @@
   ][
     #prooftree(
       p-var(
-        label: "(2)",
+        label: rule-label("(2)"),
         p-weak(
           p-sort($emptyset tack * : square$),
           p-sort($emptyset tack * : square$),
@@ -308,7 +308,7 @@
 
   #prooftree(
     p-appl(
-      label: "(1)",
+      label: rule-label("(1)"),
       p-abst(
         p-var(
           p-weak(

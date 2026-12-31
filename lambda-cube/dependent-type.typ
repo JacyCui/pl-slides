@@ -150,7 +150,7 @@
   #cols(columns: (1fr, 2fr))[
     #uncover("3-4", align(center, prooftree(
       p-var(
-        label: "(1)",
+        label: rule-label("(1)"),
         p-temp("(4)")($Delta tack P x : *$),
         $Delta, y : P x tack y : P x$,
       ),
@@ -158,7 +158,7 @@
   ][
     #uncover("4-", align(center, prooftree(
       p-form(
-        label: "(2)",
+        label: rule-label("(2)"),
         p-temp("(4)")($Delta tack P x : *$),
         p-weak(
           p-temp("(4)")($Delta tack P x : *$),
@@ -180,7 +180,7 @@
 
   #align(center, prooftree(
     p-weak(
-      label: "(3)",
+      label: rule-label("(3)"),
       p-temp("(5)")($A : * tack A : *$),
       p-temp("(6)")(
         $A : * tack A -> * : square$,
@@ -192,7 +192,7 @@
   #cols(columns: (1fr, 2fr))[
     #uncover("2-", align(center, prooftree(
       p-var(
-        label: "(5)",
+        label: rule-label("(5)"),
         p-sort($emptyset tack * : square$),
         $A : * tack A : *$,
       ),
@@ -200,7 +200,7 @@
   ][
     #uncover("2-", align(center, prooftree(
       p-form(
-        label: "(6)",
+        label: rule-label("(6)"),
         p-temp("(5)")($A : * tack A : *$),
         p-temp("(7)")($A : *, z : A tack * : square$),
         $A : * tack A -> * : square$,
@@ -210,7 +210,7 @@
 
   #uncover("3-", align(center, prooftree(
     p-weak(
-      label: "(7)",
+      label: rule-label("(7)"),
       p-weak(
         p-sort($emptyset tack * : square$),
         p-sort($emptyset tack * : square$),
@@ -230,7 +230,7 @@
 
   #align(center, prooftree(
     p-appl(
-      label: "(4)",
+      label: rule-label("(4)"),
       p-weak(
         p-var(
           p-temp("(6)")($A : * tack A -> * : square$),

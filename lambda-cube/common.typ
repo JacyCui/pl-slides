@@ -56,14 +56,6 @@
 // temporary functions
 #let facc = math.sans("acc")
 
-// typesetting helpers
-#let whiteboard = rect(
-  width: 100%,
-  height: 1fr,
-  stroke: (dash: "dashed", paint: gray),
-)[
-]
-
 // rule names for context well-formedness
 #let rEmpty = rule-name("Empty")
 #let rType2 = rule-name("Type2")
@@ -90,4 +82,3 @@
 #let p-appl2 = rule.with(name: rAppl2)
 #let p-abst2 = rule.with(name: rAbst2)
 #let p-conv = rule.with(name: rConv)
-#let p-temp(label) = rule.with(label: label)

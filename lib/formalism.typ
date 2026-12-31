@@ -14,6 +14,9 @@
 #let mathsc(body) = text(font: "New Computer Modern", smallcaps(body))
 #let rule-name = mathsc
 #let rule-label(body) = text(style: "italic", body)
+#let p-temp(label) = rule.with(label: rule-label(label))
+
+#let FV = math.sans("FV")
 
 // keywords & built-in functions
 #let kw = math.mono
