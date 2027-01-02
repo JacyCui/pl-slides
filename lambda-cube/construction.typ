@@ -101,7 +101,6 @@
 #let variable = prooftree(rule(
   name: rVar,
   $Gamma tack A : s$,
-  $x in.not Gamma$,
   $Gamma, x : A tack x : A$,
 ))
 
@@ -109,7 +108,6 @@
   name: rWeak,
   $Gamma tack A : B$,
   $Gamma tack C : s$,
-  $x in.not Gamma$,
   $Gamma, x : C tack A : B$,
 ))
 
@@ -137,17 +135,28 @@
 
 #slide(title: [Derivation Rules for $lambdaC$])[
 
-  #grayed(text(size: .8em, rule-set(
-    column-gutter: 1.3em,
-    sort,
-    variable,
-    weakening,
-    formation,
-    application,
-    abstraction,
-    conversion,
-  )))
+  #grayed[
+    #set text(size: .8em)
 
+    #rule-set(
+      sort,
+      variable,
+      weakening,
+    )
+
+    #v(1em)
+
+    #rule-set(formation)
+
+    #v(1em)
+
+    #rule-set(
+      column-gutter: .5em,
+      application,
+      abstraction,
+      conversion,
+    )
+  ]
 ]
 
 #slide(title: [Syntax & Semantics of $lambdaC$])[

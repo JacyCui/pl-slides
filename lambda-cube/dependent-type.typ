@@ -42,7 +42,6 @@
 #let variable = prooftree(rule(
   name: rVar,
   $Gamma tack A : s$,
-  $x in.not Gamma$,
   $Gamma, x : A tack x : A$,
 ))
 
@@ -50,7 +49,6 @@
   name: rWeak,
   $Gamma tack A : B$,
   $Gamma tack C : s$,
-  $x in.not Gamma$,
   $Gamma, x : C tack A : B$,
 ))
 

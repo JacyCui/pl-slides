@@ -98,7 +98,6 @@
 #let variable = prooftree(rule(
   name: rVar,
   $Gamma tack A : s$,
-  $x in.not Gamma$,
   $Gamma, x : A tack x : A$,
 ))
 
@@ -106,7 +105,6 @@
   name: rWeak,
   $Gamma tack A : B$,
   $Gamma tack C : s$,
-  $x in.not Gamma$,
   $Gamma, x : C tack A : B$,
 ))
 
@@ -147,7 +145,9 @@
     weakening,
   ))
 
-  - Insight: Declarations occurring in a context are derivable in that context.
+  - Insight: Declarations #footnote[
+      We require $x in.not Gamma$ whenever we write $Gamma, x : A$.
+    ] occurring in a context are derivable in that context.
     - More self-contained than the #rVar rule of $lambdar$ and $lambda2$.
 
   #pause
